@@ -1,0 +1,477 @@
+/* =============================================================================
+   DESIGN SYSTEM — Anti-Doomscrolling Pet
+   Token terpusat, tipografi, form, dan komponen maskot yang dipakai semua halaman.
+   ============================================================================= */
+:root {
+    /* Warna */
+    --bg: #0e1218;
+    --surface: #161b23;
+    --surface-2: #1c222c;
+    --surface-3: #232a35;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #e9eef5;
+    --text-muted: #9aa5b4;
+    --text-dim: #7b8697;
+
+    --primary: #16a34a;
+    --primary-hover: #15803d;
+    --primary-soft: rgba(22, 163, 74, 0.14);
+    --primary-border: rgba(22, 163, 74, 0.42);
+    --accent: #d8a13b;
+    --accent-soft: rgba(216, 161, 59, 0.14);
+    --danger: #e5484d;
+    --danger-soft: rgba(229, 72, 77, 0.12);
+
+    /* Bentuk & bayangan */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.32);
+    --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.36);
+
+    /* Gerak */
+    --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+        Arial, "Noto Sans", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    background: rgba(22, 163, 74, 0.32);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* =============================================================================
+   FORM — gaya dasar (dipakai Halaman1; Halaman2/3 menyesuaikan tema gelap)
+   ============================================================================= */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 7px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #cfd6df;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #111827;
+    transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: #98a2b3;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+select:hover {
+    border-color: #b3bcc7;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* =============================================================================
+   MASKOT PENDUKUNG — gelembung chat, kontrol suara, avatar
+   ============================================================================= */
+.pet-assistant {
+    position: fixed;
+    right: 22px;
+    bottom: 20px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.pet-assistant.dragging,
+.pet-assistant.dragging .pet-avatar {
+    cursor: grabbing;
+}
+
+.pet-assistant.dragging .pet-avatar {
+    animation: none;
+    transform: rotate(-6deg) scale(1.04);
+}
+
+.pet-avatar.anim-lari {
+    animation: petRunBob 0.4s ease-in-out infinite;
+}
+
+.pet-avatar.anim-lari.lari-kiri img {
+    transform: scaleX(-1);
+}
+
+.pet-bubble {
+    position: relative;
+    width: 286px;
+    max-width: calc(100vw - 36px);
+    background-color: #ffffff;
+    color: #1b2430;
+    padding: 12px 14px;
+    border-radius: 14px 14px 4px 14px;
+    border: 1px solid rgba(17, 24, 39, 0.1);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    font-size: 13px;
+    line-height: 1.5;
+    transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.pet-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    right: 36px;
+    border-width: 8px 8px 0 8px;
+    border-style: solid;
+    border-color: #ffffff transparent transparent transparent;
+}
+
+.pet-bubble-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.pet-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pet-minimize-btn {
+    background: transparent;
+    border: 1px solid rgba(17, 24, 39, 0.14);
+    border-radius: 6px;
+    width: 25px;
+    height: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    color: #55616f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s var(--ease);
+}
+
+.pet-minimize-btn:hover {
+    background: rgba(17, 24, 39, 0.08);
+}
+
+.pet-bubble.minimized {
+    display: none;
+}
+
+.pet-chat-badge {
+    position: absolute;
+    top: -4px;
+    left: -6px;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 2px solid #0b0f14;
+    pointer-events: none;
+}
+
+.pet-chat-badge[hidden] {
+    display: none;
+}
+
+.pet-sender {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #55616f;
+}
+
+.pet-mute-btn {
+    background-color: rgba(17, 24, 39, 0.06);
+    border: 1px solid rgba(17, 24, 39, 0.12);
+    border-radius: var(--radius-sm);
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s var(--ease);
+}
+
+.pet-mute-btn:hover {
+    background-color: rgba(17, 24, 39, 0.12);
+}
+
+.pet-mute-btn.muted {
+    background-color: #fee2e2;
+    border-color: #f3b4b4;
+}
+
+/* Input chat di dalam gelembung */
+.pet-chat-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(17, 24, 39, 0.08);
+    cursor: default;
+}
+
+.pet-chat-input {
+    flex: 1;
+    width: auto !important;
+    min-width: 0;
+    padding: 7px 11px !important;
+    font-size: 12px !important;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid #cfd6df !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+}
+
+.pet-chat-input:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+.pet-chat-send {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: #1b2430;
+    color: #ffffff;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s var(--ease);
+}
+
+.pet-chat-send:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Varian mood gelembung */
+.pet-bubble.mode-marah {
+    border-color: #f0b4b4;
+    background-color: #fef3f3;
+    color: #7f1d1d;
+}
+
+.pet-bubble.mode-marah::after {
+    border-color: #fef3f3 transparent transparent transparent;
+}
+
+.pet-bubble.mode-cool {
+    border-color: #a9e2bd;
+    background-color: #f2fbf5;
+    color: #14532d;
+}
+
+.pet-bubble.mode-cool::after {
+    border-color: #f2fbf5 transparent transparent transparent;
+}
+
+.pet-bubble.mode-senang {
+    border-color: #b6cdf3;
+    background-color: #f2f7fe;
+    color: #1e3a8a;
+}
+
+.pet-bubble.mode-senang::after {
+    border-color: #f2f7fe transparent transparent transparent;
+}
+
+.pet-bubble.pop {
+    animation: bubblePop 0.2s ease;
+}
+
+.pet-avatar {
+    background: transparent;
+    border: none;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.24));
+    animation: petFloat 5s ease-in-out infinite;
+    transition: transform 0.18s var(--ease);
+}
+
+.pet-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pet-avatar:hover {
+    transform: translateY(-3px);
+}
+
+.pet-avatar.anim-marah {
+    animation: petAngry 0.4s ease;
+}
+
+.pet-avatar.anim-cool {
+    animation: petCoolBounce 0.45s ease;
+}
+
+/* =============================================================================
+   KEYFRAMES BERSAMA
+   ============================================================================= */
+@keyframes fadeSlideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes petFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes petRunBob {
+    0%, 100% { transform: translateY(0) scale(1.04); }
+    50% { transform: translateY(-8px) scale(1.04); }
+}
+
+@keyframes bubblePop {
+    0% { transform: scale(0.96); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes petAngry {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-6px) rotate(-6deg) scale(1.05); }
+    50% { transform: translateX(6px) rotate(6deg) scale(1.05); }
+    75% { transform: translateX(-4px) rotate(-4deg); }
+}
+
+@keyframes petCoolBounce {
+    0% { transform: translateY(0) scale(0.97); }
+    50% { transform: translateY(-7px) scale(1.04); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* Penyesuaian maskot di layar kecil */
+@media (max-width: 680px) {
+    .pet-assistant {
+        right: 12px;
+        bottom: 12px;
+        gap: 6px;
+    }
+
+    .pet-avatar {
+        width: 64px;
+        height: 64px;
+    }
+
+    .pet-bubble {
+        width: calc(100vw - 24px);
+        max-width: none;
+    }
+
+    .pet-chat-badge {
+        display: none;
+    }
+
+    .pet-bubble::after {
+        right: 24px;
+    }
+}
+
+/* Hormati preferensi pengguna yang mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}

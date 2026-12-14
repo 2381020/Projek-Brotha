@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Sesi Fokus - Anti-Doomscrolling Pet</title>
+    <link rel="stylesheet" href="Base.css">
+    <link rel="stylesheet" href="Hal3.css">
+</head>
+<body class="page-focus">
+
+    <div class="focus-bg" aria-hidden="true">
+        <img id="focusBgImg" src="img/banner.jpg" alt="">
+        <div class="focus-bg-overlay"></div>
+    </div>
+
+    <div class="focus-wrapper">
+        <nav class="focus-nav">
+            <a href="Halaman2.html" class="nav-pill">&larr; Ubah Hewan / Target</a>
+            <span class="status-pill" id="sessionStatus">&#9679; Sesi Fokus Berjalan</span>
+        </nav>
+
+        <main class="focus-card" id="focusCard">
+            <div class="companion-stage" id="companionStage"></div>
+            <h1 class="companion-title" id="companionTitle">Pendamping Menjagamu</h1>
+            <p class="companion-subtitle" id="companionSubtitle">
+                Sesi fokusmu sudah aktif. Hewan pendampingmu akan berpatroli bebas di layar Windows.
+            </p>
+
+            <div class="timer-display" id="timerDisplay">60:00</div>
+
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="timer-meta">
+                <span class="meta-tag" id="metaUser">Pengguna: Teman</span>
+                <span class="meta-tag" id="metaApp">Target: Video Pendek</span>
+                <span class="meta-tag" id="metaStrictness">Gaya: Seimbang</span>
+            </div>
+
+            <div class="timer-controls">
+                <button type="button" id="toggleTimerBtn" class="btn-timer btn-primary-timer">&#9208; Jeda Sesi</button>
+                <button type="button" id="urgeShieldBtn" class="btn-timer btn-urge-shield">&#128737; Tahan Godaan Scroll</button>
+                <button type="button" id="resetTimerBtn" class="btn-timer btn-secondary-timer">&#8635; Reset</button>
+                <button type="button" id="summonDesktopBtn" class="btn-timer btn-demo-alert">&#128062; Munculkan Pet</button>
+            </div>
+
+            <div class="alert-box" id="alertBox" hidden>
+                <h3>Batas Waktu Tercapai!</h3>
+                <p id="alertMessage"></p>
+                <button type="button" id="breakFiveBtn" class="btn-timer btn-primary-timer">Istirahat Mata 5 Menit</button>
+            </div>
+        </main>
+
+        <section class="stats-grid" aria-label="Statistik Fokus Harian">
+            <div class="stat-card">
+                <div class="stat-value" id="statSessions">0</div>
+                <div class="stat-label">Sesi Fokus Selesai</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statUrges">0</div>
+                <div class="stat-label">Godaan Scroll Ditahan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statFocusMinutes">0 mnt</div>
+                <div class="stat-label">Total Waktu Terkendali</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chat AI Ringkas (Terlipat secara default) -->
+    <div class="pet-assistant" id="petAssistant">
+        <div class="pet-bubble mode-cool minimized" id="petBubble">
+            <div class="pet-bubble-header">
+                <span class="pet-sender" id="petSender">&#128172; Obrolan Pendamping</span>
+                <div class="pet-header-actions">
+                    <button type="button" class="pet-mute-btn" id="petMuteBtn" title="Suara">&#128266;</button>
+                    <button type="button" class="pet-minimize-btn" id="petMinimizeBtn" title="Tutup">&minus;</button>
+                </div>
+            </div>
+            <p id="petMessage">Halo! Klik ikon di bawah kapan saja jika ingin ngobrol atau butuh motivasi fokus.</p>
+
+            <form class="pet-chat-form" id="petChatForm">
+                <input type="text" class="pet-chat-input" id="petChatInput" placeholder="Ketik pesan..." autocomplete="off">
+                <button type="submit" class="pet-chat-send">&#10148;</button>
+            </form>
+        </div>
+
+        <button type="button" class="pet-avatar anim-cool" id="petAvatar" title="Klik untuk buka/tutup chat pendamping">
+            <img id="petImage" src="img/monyet-cool.png" draggable="false" alt="Chat">
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app-data.js"></script>
+    <script>
+        // Jika profil belum ada di browser tapi user sudah login Supabase, tarik dulu lalu muat ulang.
+        (function () {
+            if (!AppData.isConfigured) return;
+            if (localStorage.getItem('anti_doomscroll_profile')) return;
+            AppData.muatProfil().then(function (p) {
+                if (p && p.pet) {
+                    localStorage.setItem('anti_doomscroll_profile', JSON.stringify(p));
+                    window.location.reload();
+                }
+            }).catch(function () {});
+        })();
+
+        const KONFIGURASI = {
+            gambarEkspresi: {
+                info1: 'img/monyet-info.png',
+                senang: 'img/monyet-senang.png',
+                marah: 'img/monyet-marah.png',
+                cool: 'img/monyet-cool.png'
+            },
+            suaraEkspresi: {
+                info1: 'audio/monyet-info1.mpeg',
+                senang: 'audio/monyet-senang.mpeg',
+                marah: 'audio/monyet-marah.mpeg',
+                cool: 'audio/monyet-cool.mpeg'
+            },
+            petaDetik: {
+                '30 Menit': 1800,
+                '1 Jam': 3600,
+                '2 Jam': 7200,
+                '3 Jam': 10800
+            },
+            tantangan: [
+                'Minum 3 teguk air putih sekarang, lalu tarik napas dalam selama 10 detik!',
+                'Alihkan pandangan ke objek sejauh 6 meter selama 20 detik agar mata rileks.',
+                'Berdiri sebentar dan regangkan kedua bahu ke belakang selama 15 detik!'
+            ],
+            dataHewan: {
+                monyet: {
+                    nama: 'Monyet',
+                    bg: 'img/banner.jpg',
+                    svg: `<svg viewBox="0 0 130 145"><path d="M 42 102 Q 12 106 14 82 Q 16 64 30 70" fill="none" stroke="#2b1a10" stroke-width="8" stroke-linecap="round"/><path d="M 42 102 Q 12 106 14 82 Q 16 64 30 70" fill="none" stroke="#e2b44b" stroke-width="4.5" stroke-linecap="round"/><path d="M 38 14 L 44 54" stroke="#2b1a10" stroke-width="11" stroke-linecap="round"/><path d="M 38 14 L 44 54" stroke="#e2b44b" stroke-width="6.5" stroke-linecap="round"/><path d="M 74 60 Q 98 48 106 28" fill="none" stroke="#2b1a10" stroke-width="11" stroke-linecap="round"/><path d="M 74 60 Q 98 48 106 28" fill="none" stroke="#e2b44b" stroke-width="6.5" stroke-linecap="round"/><circle cx="107" cy="26" r="7.5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.5"/><ellipse cx="58" cy="82" rx="21" ry="25" fill="#e2b44b" stroke="#2b1a10" stroke-width="2.8"/><ellipse cx="59" cy="84" rx="13" ry="17" fill="#f5e1bd"/><circle cx="33" cy="40" r="9.5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.6"/><circle cx="85" cy="40" r="9.5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.6"/><circle cx="59" cy="41" r="23" fill="#e2b44b" stroke="#2b1a10" stroke-width="2.8"/><ellipse cx="59" cy="39" rx="17" ry="12" fill="#5a3825"/><ellipse cx="59" cy="49" rx="15" ry="11" fill="#f5e1bd" stroke="#2b1a10" stroke-width="2.2"/><circle cx="52" cy="37" r="4.2" fill="#ffffff"/><circle cx="53" cy="37" r="2.3" fill="#1f130c"/><circle cx="66" cy="37" r="4.2" fill="#ffffff"/><circle cx="65" cy="37" r="2.3" fill="#1f130c"/><path d="M 53 50 Q 59 55.5 65 50" fill="none" stroke="#2b1a10" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+                    teguran: 'Waktunya habis {user}! {panggilan} ingatkan: tutup dulu {app} dan lanjutkan targetmu!'
+                },
+                kucing: {
+                    nama: 'Kucing',
+                    bg: 'img/banner2.jpg',
+                    svg: `<svg viewBox="0 0 135 105"><path d="M 94 78 Q 124 68 120 38 Q 118 22 108 28" fill="none" stroke="#2b1a10" stroke-width="9" stroke-linecap="round"/><path d="M 94 78 Q 124 68 120 38 Q 118 22 108 28" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><polygon points="34,42 28,14 52,28" fill="#f59e0b" stroke="#2b1a10" stroke-width="2.6"/><polygon points="84,42 90,14 66,28" fill="#f59e0b" stroke="#2b1a10" stroke-width="2.6"/><ellipse cx="59" cy="54" rx="28" ry="23" fill="#f59e0b" stroke="#2b1a10" stroke-width="2.8"/><ellipse cx="48" cy="52" rx="4.5" ry="5" fill="#10b981" stroke="#2b1a10" stroke-width="1.8"/><ellipse cx="70" cy="52" rx="4.5" ry="5" fill="#10b981" stroke="#2b1a10" stroke-width="1.8"/><polygon points="56,58 62,58 59,62" fill="#fb7185"/><path d="M 53 64 Q 56 67 59 63 Q 62 67 65 64" fill="none" stroke="#2b1a10" stroke-width="2" stroke-linecap="round"/><ellipse cx="43" cy="79" rx="9" ry="7" fill="#fef3c7" stroke="#2b1a10" stroke-width="2.5"/><ellipse cx="75" cy="79" rx="9" ry="7" fill="#fef3c7" stroke="#2b1a10" stroke-width="2.5"/></svg>`,
+                    teguran: 'Meow! Batas waktumu tercapai {user}. {panggilan} ajak kamu rehat sebentar dari {app}.'
+                },
+                anjing: {
+                    nama: 'Anjing',
+                    bg: 'img/banner3.jpg',
+                    svg: `<svg viewBox="0 0 115 125"><path d="M 34 86 Q 10 74 14 54" fill="none" stroke="#2b1a10" stroke-width="9" stroke-linecap="round"/><path d="M 34 86 Q 10 74 14 54" fill="none" stroke="#d99b52" stroke-width="5" stroke-linecap="round"/><ellipse cx="56" cy="84" rx="22" ry="24" fill="#d99b52" stroke="#2b1a10" stroke-width="2.8"/><ellipse cx="35" cy="44" rx="8" ry="16" transform="rotate(16 35 44)" fill="#6f4423" stroke="#2b1a10" stroke-width="2.5"/><ellipse cx="81" cy="44" rx="8" ry="16" transform="rotate(-16 81 44)" fill="#6f4423" stroke="#2b1a10" stroke-width="2.5"/><circle cx="58" cy="43" r="22" fill="#d99b52" stroke="#2b1a10" stroke-width="2.8"/><ellipse cx="62" cy="49" rx="13" ry="10" fill="#fef3c7" stroke="#2b1a10" stroke-width="2"/><circle cx="51" cy="39" r="3.6" fill="#1f130c"/><circle cx="68" cy="39" r="3.6" fill="#1f130c"/><ellipse cx="63" cy="45" rx="4.5" ry="3.2" fill="#2b1a10"/><path d="M 59 53 Q 63 63 67 53" fill="#fb7185" stroke="#2b1a10" stroke-width="1.8"/></svg>`,
+                    teguran: 'Guk! Target waktu tercapai {user}! {panggilan} siap menemanimu keluar dari {app}.'
+                },
+                bebek: {
+                    nama: 'Bebek',
+                    bg: 'img/banner4.jpg',
+                    svg: `<svg viewBox="0 0 115 125"><path d="M 48 102 L 45 114 L 36 116 M 66 102 L 66 114 L 73 116" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/><ellipse cx="58" cy="82" rx="23" ry="22" fill="#ffffff" stroke="#2b1a10" stroke-width="2.8"/><circle cx="54" cy="43" r="19" fill="#ffffff" stroke="#2b1a10" stroke-width="2.8"/><circle cx="47" cy="40" r="3.4" fill="#1f130c"/><ellipse cx="34" cy="46" rx="11" ry="5.5" fill="#f97316" stroke="#2b1a10" stroke-width="2.4"/><path d="M 56 68 Q 79 66 76 86 Q 63 92 54 82 Z" fill="#f1f5f9" stroke="#2b1a10" stroke-width="2.5"/></svg>`,
+                    teguran: 'Kwek! Waktu habis {user}! {panggilan} ingatkan untuk kembali fokus tanpa stres.'
+                }
+            }
+        };
+
+        const profil = JSON.parse(localStorage.getItem('anti_doomscroll_profile') || '{}');
+        const namaUser = profil.username || localStorage.getItem('pet_username') || 'Teman';
+        const kodeHewan = profil.pet || 'bebek';
+        const panggilan = profil.petName || 'Sifa';
+        const batasStr = profil.dailyLimit || '1 Jam';
+        const gaya = profil.strictness || 'seimbang';
+        const fokusApp = profil.focusApp || 'Video Pendek';
+        const appSingkat = fokusApp.split('(')[0].trim();
+
+        function buatPayloadPet() {
+            return {
+                username: namaUser,
+                pet: kodeHewan,
+                petName: panggilan,
+                dailyLimit: batasStr,
+                strictness: gaya,
+                focusApp: appSingkat,
+                ageGroup: profil.ageGroup || 'remaja'
+            };
+        }
+
+        function unduhKonfigPet(payload) {
+            try {
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'pet_config.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+            } catch (err) {}
+        }
+
+        // Simpan ke Supabase + minta launcher lokal (pet_launcher.py) menjalankan pet.
+        async function sinkronKeDesktopPet(downloadIfFail = false) {
+            const payload = buatPayloadPet();
+
+            try {
+                await AppData.simpanProfil(payload);
+            } catch (err) {}
+
+            let aktif = false;
+            try {
+                const res = await fetch(AppData.urlLauncherLokal(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                aktif = res.ok;
+            } catch (err) {
+                aktif = false;
+            }
+
+            if (!aktif && downloadIfFail) {
+                unduhKonfigPet(payload);
+            }
+            return aktif;
+        }
+        sinkronKeDesktopPet();
+
+        const infoHewan = KONFIGURASI.dataHewan[kodeHewan] || KONFIGURASI.dataHewan.bebek;
+        document.getElementById('focusBgImg').src = infoHewan.bg;
+        document.getElementById('companionStage').innerHTML = infoHewan.svg;
+        document.getElementById('companionTitle').textContent = `${panggilan} (${infoHewan.nama}) Menjagamu`;
+        document.getElementById('metaUser').textContent = `Pengguna: ${namaUser}`;
+        document.getElementById('metaApp').textContent = `Target: ${appSingkat}`;
+        document.getElementById('metaStrictness').textContent = `Gaya: ${gaya.charAt(0).toUpperCase() + gaya.slice(1)}`;
+        document.getElementById('summonDesktopBtn').textContent = `🐾 Munculkan ${panggilan}`;
+
+        let stats = JSON.parse(localStorage.getItem('anti_doomscroll_stats') || '{"sessions":0,"urges":0,"minutes":0}');
+        function renderStats() {
+            document.getElementById('statSessions').textContent = stats.sessions;
+            document.getElementById('statUrges').textContent = stats.urges;
+            document.getElementById('statFocusMinutes').textContent = `${stats.minutes} mnt`;
+            localStorage.setItem('anti_doomscroll_stats', JSON.stringify(stats));
+        }
+        renderStats();
+
+        let durasiAwal = KONFIGURASI.petaDetik[batasStr] || 3600;
+        let sisaDetik = durasiAwal;
+        let intervalId = null;
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const progressFill = document.getElementById('progressFill');
+        const sessionStatus = document.getElementById('sessionStatus');
+        const focusCard = document.getElementById('focusCard');
+        const alertBox = document.getElementById('alertBox');
+        const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+
+        function formatWaktu(detik) {
+            const m = Math.floor(detik / 60);
+            const s = detik % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function updateTampilanTimer() {
+            timerDisplay.textContent = formatWaktu(sisaDetik);
+            progressFill.style.width = `${Math.max(0, Math.min(100, (sisaDetik / durasiAwal) * 100))}%`;
+        }
+
+        let suaraDibisukan = false;
+        let audioAktif = null;
+        const petBubble = document.getElementById('petBubble');
+        const petSender = document.getElementById('petSender');
+        const petMessage = document.getElementById('petMessage');
+        const petImage = document.getElementById('petImage');
+
+        function updateMaskot(mode, pengirim, teks, bukaBubble = false) {
+            if (bukaBubble) petBubble.classList.remove('minimized');
+            petBubble.classList.remove('mode-info1', 'mode-senang', 'mode-marah', 'mode-cool');
+            petBubble.classList.add(`mode-${mode}`);
+            petImage.src = KONFIGURASI.gambarEkspresi[mode] || KONFIGURASI.gambarEkspresi.cool;
+            petSender.textContent = pengirim;
+            petMessage.textContent = teks;
+            if (!suaraDibisukan) {
+                if (audioAktif) audioAktif.pause();
+                audioAktif = new Audio(KONFIGURASI.suaraEkspresi[mode] || KONFIGURASI.suaraEkspresi.info1);
+                audioAktif.volume = 0.75;
+                audioAktif.play().catch(() => {});
+            }
+        }
+
+        function picuWaktuHabis() {
+            clearInterval(intervalId);
+            intervalId = null;
+            sisaDetik = 0;
+            updateTampilanTimer();
+            toggleTimerBtn.textContent = '▶ Mulai Hitung Mundur';
+            sessionStatus.textContent = '● Batas Waktu Tercapai';
+            sessionStatus.className = 'status-pill danger';
+            focusCard.classList.add('time-up');
+            alertBox.hidden = false;
+            stats.sessions += 1;
+            stats.minutes += Math.round(durasiAwal / 60);
+            renderStats();
+
+            const kalimat = infoHewan.teguran
+                .replace('{user}', namaUser)
+                .replace('{panggilan}', panggilan)
+                .replace('{app}', appSingkat);
+            document.getElementById('alertMessage').textContent = kalimat;
+            updateMaskot(gaya === 'galak' ? 'marah' : 'info1', `⚠️ ${panggilan}`, kalimat, true);
+        }
+
+        function mulaiSesiFokus() {
+            if (intervalId) return;
+            if (sisaDetik <= 0) sisaDetik = durasiAwal;
+            focusCard.classList.remove('time-up');
+            alertBox.hidden = true;
+            toggleTimerBtn.textContent = '⏸ Jeda Sesi';
+            sessionStatus.textContent = '● Sesi Fokus Berjalan';
+            sessionStatus.className = 'status-pill';
+
+            intervalId = setInterval(() => {
+                sisaDetik--;
+                updateTampilanTimer();
+                if (sisaDetik <= 0) picuWaktuHabis();
+            }, 1000);
+        }
+
+        function jedaSesiFokus() {
+            clearInterval(intervalId);
+            intervalId = null;
+            toggleTimerBtn.textContent = '▶ Lanjutkan';
+            sessionStatus.textContent = '● Sesi Dijeda';
+            sessionStatus.className = 'status-pill warning';
+        }
+
+        toggleTimerBtn.addEventListener('click', () => {
+            if (intervalId) {
+                jedaSesiFokus();
+            } else {
+                mulaiSesiFokus();
+            }
+        });
+
+        document.getElementById('urgeShieldBtn').addEventListener('click', () => {
+            stats.urges += 1;
+            renderStats();
+            const acak = KONFIGURASI.tantangan[Math.floor(Math.random() * KONFIGURASI.tantangan.length)];
+            updateMaskot('senang', `🛡️ Tahan Godaan (${stats.urges}x)`, `Mantap ${namaUser}! ${acak}`, true);
+        });
+
+        document.getElementById('resetTimerBtn').addEventListener('click', () => {
+            jedaSesiFokus();
+            sisaDetik = durasiAwal;
+            updateTampilanTimer();
+            focusCard.classList.remove('time-up');
+            alertBox.hidden = true;
+            toggleTimerBtn.textContent = '▶ Mulai Hitung Mundur';
+            sessionStatus.textContent = '● Pendamping Siap';
+            sessionStatus.className = 'status-pill';
+        });
+
+        document.getElementById('summonDesktopBtn').addEventListener('click', async () => {
+            sessionStatus.textContent = '● Menghubungi pet lokal...';
+            const aktif = await sinkronKeDesktopPet(true);
+            if (aktif) {
+                sessionStatus.textContent = `● ${panggilan} Aktif di Desktop`;
+            } else {
+                sessionStatus.textContent = '● Pet lokal tidak terdeteksi (config diunduh)';
+            }
+        });
+
+        document.getElementById('breakFiveBtn').addEventListener('click', () => {
+            durasiAwal = 300;
+            sisaDetik = 300;
+            updateTampilanTimer();
+            mulaiSesiFokus();
+        });
+
+        document.getElementById('petMuteBtn').addEventListener('click', () => {
+            suaraDibisukan = !suaraDibisukan;
+            document.getElementById('petMuteBtn').textContent = suaraDibisukan ? '🔇' : '🔊';
+            if (suaraDibisukan && audioAktif) audioAktif.pause();
+        });
+
+        document.getElementById('petMinimizeBtn').addEventListener('click', () => {
+            petBubble.classList.add('minimized');
+        });
+
+        document.getElementById('petAvatar').addEventListener('click', () => {
+            petBubble.classList.toggle('minimized');
+        });
+
+        document.getElementById('petChatForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('petChatInput');
+            const pesan = input.value.trim();
+            if (!pesan) return;
+            input.value = '';
+            updateMaskot('info1', `🤖 ${panggilan}`, 'Sebentar ya...', true);
+
+            try {
+                const data = await AppData.chat({ pesan, username: namaUser, pet: kodeHewan, petName: panggilan });
+                updateMaskot(data.ekspresi || 'cool', `🤖 ${panggilan}`, data.balasan, true);
+            } catch {
+                updateMaskot('cool', `🤖 ${panggilan}`, `${panggilan} siap menemani fokusmu hari ini, ${namaUser}!`, true);
+            }
+        });
+
+        // Langsung mulai hitungan mundur saat masuk dari Halaman 2
+        updateTampilanTimer();
+        mulaiSesiFokus();
+    </script>
+</body>
+</html>

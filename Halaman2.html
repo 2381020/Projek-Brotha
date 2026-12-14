@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Teman & Fokus - Anti-Doomscrolling Pet</title>
+    <link rel="stylesheet" href="Base.css">
+    <link rel="stylesheet" href="Hal2.css">
+</head>
+<body class="page-options">
+
+    <!-- Background Dinamis Penuh -->
+    <div class="dynamic-bg-wrapper" aria-hidden="true">
+        <img id="bg-monyet" class="dynamic-bg-img active" src="img/banner.jpg" alt="">
+        <img id="bg-kucing" class="dynamic-bg-img" src="img/banner2.jpg" alt="">
+        <img id="bg-anjing" class="dynamic-bg-img" src="img/banner3.jpg" alt="">
+        <img id="bg-bebek" class="dynamic-bg-img" src="img/banner4.jpg" alt="">
+        <div class="dynamic-bg-dim"></div>
+    </div>
+
+    <div class="options-container">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="top-nav">
+                <a href="Halaman1.html" class="back-link">&larr; Kembali ke Daftar</a>
+                <span class="step-badge">Langkah 2 dari 3</span>
+            </div>
+            <h1>Halo, <span id="displayUsername">Teman</span>! Pilih Pendampingmu</h1>
+            <p>Tahan kursor sejenak pada hewan untuk melihat karakternya, lalu klik untuk mengatur target fokusmu.</p>
+        </header>
+
+        <!-- TAHAP 1: 4 KARTUN HEWAN -->
+        <section class="pet-accordion" id="petAccordion" aria-label="Pilihan 4 Hewan Pendamping">
+
+            <!-- 1. KARTUN MONYET -->
+            <div class="pet-choice-card cartoon-monkey" data-pet="monyet" tabindex="0" role="button">
+                <span class="selected-pill">Terpilih &check;</span>
+                <div class="pet-card-inner">
+                    <div class="pet-svg-wrap" id="svg-source-monyet">
+                        <svg viewBox="0 0 130 145" aria-label="Kartun Monyet">
+                            <path d="M 42 102 Q 12 106 14 82 Q 16 64 30 70" fill="none" stroke="#2b1a10" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M 42 102 Q 12 106 14 82 Q 16 64 30 70" fill="none" stroke="#e2b44b" stroke-width="4.5" stroke-linecap="round"/>
+
+                            <path d="M 38 14 L 44 54" stroke="#2b1a10" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M 38 14 L 44 54" stroke="#e2b44b" stroke-width="6.5" stroke-linecap="round"/>
+
+                            <g class="monkey-wave-arm">
+                                <path d="M 74 60 Q 98 48 106 28" fill="none" stroke="#2b1a10" stroke-width="11" stroke-linecap="round"/>
+                                <path d="M 74 60 Q 98 48 106 28" fill="none" stroke="#e2b44b" stroke-width="6.5" stroke-linecap="round"/>
+                                <circle cx="107" cy="26" r="7.5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.5"/>
+                            </g>
+
+                            <path d="M 48 104 L 44 128" stroke="#2b1a10" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M 48 104 L 44 128" stroke="#e2b44b" stroke-width="6" stroke-linecap="round"/>
+                            <ellipse cx="41" cy="131" rx="8" ry="5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.3"/>
+
+                            <path d="M 68 104 L 74 126" stroke="#2b1a10" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M 68 104 L 74 126" stroke="#e2b44b" stroke-width="6" stroke-linecap="round"/>
+                            <ellipse cx="77" cy="129" rx="8" ry="5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.3"/>
+
+                            <ellipse cx="58" cy="82" rx="21" ry="25" fill="#e2b44b" stroke="#2b1a10" stroke-width="2.8"/>
+                            <ellipse cx="59" cy="84" rx="13" ry="17" fill="#f5e1bd"/>
+
+                            <circle cx="33" cy="40" r="9.5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.6"/>
+                            <circle cx="33" cy="40" r="5" fill="#c68b59"/>
+                            <circle cx="85" cy="40" r="9.5" fill="#5a3825" stroke="#2b1a10" stroke-width="2.6"/>
+                            <circle cx="85" cy="40" r="5" fill="#c68b59"/>
+
+                            <circle cx="59" cy="41" r="23" fill="#e2b44b" stroke="#2b1a10" stroke-width="2.8"/>
+                            <path d="M 52 19 Q 59 10 64 19" fill="#e2b44b" stroke="#2b1a10" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <ellipse cx="59" cy="39" rx="17" ry="12" fill="#5a3825"/>
+                            <ellipse cx="59" cy="49" rx="15" ry="11" fill="#f5e1bd" stroke="#2b1a10" stroke-width="2.2"/>
+
+                            <circle cx="52" cy="37" r="4.2" fill="#ffffff"/>
+                            <circle cx="53" cy="37" r="2.3" fill="#1f130c"/>
+                            <circle cx="53.8" cy="36" r="0.9" fill="#ffffff"/>
+
+                            <circle cx="66" cy="37" r="4.2" fill="#ffffff"/>
+                            <circle cx="65" cy="37" r="2.3" fill="#1f130c"/>
+                            <circle cx="65.8" cy="36" r="0.9" fill="#ffffff"/>
+
+                            <circle cx="56.5" cy="45.5" r="1.3" fill="#2b1a10"/>
+                            <circle cx="61.5" cy="45.5" r="1.3" fill="#2b1a10"/>
+                            <path d="M 53 50 Q 59 55.5 65 50" fill="none" stroke="#2b1a10" stroke-width="2.2" stroke-linecap="round"/>
+
+                            <rect x="29" y="6" width="18" height="12" rx="6" fill="#5a3825" stroke="#2b1a10" stroke-width="2.5"/>
+                            <line x1="34" y1="7" x2="34" y2="16" stroke="#2b1a10" stroke-width="1.8"/>
+                            <line x1="38" y1="7" x2="38" y2="16" stroke="#2b1a10" stroke-width="1.8"/>
+                            <line x1="42" y1="7" x2="42" y2="16" stroke="#2b1a10" stroke-width="1.8"/>
+                        </svg>
+                    </div>
+
+                    <div class="pet-compact-label">Monyet</div>
+
+                    <div class="pet-info-side">
+                        <span class="pet-info-role">Penjaga Fokus Lincah</span>
+                        <h3 class="pet-info-title">Monyet</h3>
+                        <p class="pet-info-desc">
+                            Ekspresif dan sigap menegurmu secara langsung kalau kamu mulai kebablasan scrolling tanpa henti.
+                        </p>
+                        <span class="pet-info-cta">Klik untuk pilih Monyet &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. KARTUN KUCING -->
+            <div class="pet-choice-card cartoon-cat" data-pet="kucing" tabindex="0" role="button">
+                <span class="selected-pill">Terpilih &check;</span>
+                <div class="pet-card-inner">
+                    <div class="pet-svg-wrap" id="svg-source-kucing">
+                        <svg viewBox="0 0 135 105" aria-label="Kartun Kucing">
+                            <path class="cat-tail" d="M 94 78 Q 124 68 120 38 Q 118 22 108 28" fill="none" stroke="#2b1a10" stroke-width="9" stroke-linecap="round"/>
+                            <path class="cat-tail" d="M 94 78 Q 124 68 120 38 Q 118 22 108 28" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+
+                            <polygon points="34,42 28,14 52,28" fill="#f59e0b" stroke="#2b1a10" stroke-width="2.6" stroke-linejoin="round"/>
+                            <polygon points="36,38 33,21 47,30" fill="#fdba74"/>
+                            <polygon points="84,42 90,14 66,28" fill="#f59e0b" stroke="#2b1a10" stroke-width="2.6" stroke-linejoin="round"/>
+                            <polygon points="82,38 85,21 71,30" fill="#fdba74"/>
+
+                            <ellipse cx="59" cy="54" rx="28" ry="23" fill="#f59e0b" stroke="#2b1a10" stroke-width="2.8"/>
+                            <path d="M 59 32 L 59 40 M 52 34 L 53 40 M 66 34 L 65 40" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <ellipse cx="48" cy="52" rx="4.5" ry="5" fill="#10b981" stroke="#2b1a10" stroke-width="1.8"/>
+                            <ellipse cx="48" cy="52" rx="1.8" ry="3.8" fill="#1f130c"/>
+                            <circle cx="49.2" cy="50.5" r="1.1" fill="#ffffff"/>
+
+                            <ellipse cx="70" cy="52" rx="4.5" ry="5" fill="#10b981" stroke="#2b1a10" stroke-width="1.8"/>
+                            <ellipse cx="70" cy="52" rx="1.8" ry="3.8" fill="#1f130c"/>
+                            <circle cx="71.2" cy="50.5" r="1.1" fill="#ffffff"/>
+
+                            <polygon points="56,58 62,58 59,62" fill="#fb7185"/>
+                            <path d="M 53 64 Q 56 67 59 63 Q 62 67 65 64" fill="none" stroke="#2b1a10" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="25" y1="54" x2="39" y2="56" stroke="#2b1a10" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="25" y1="61" x2="39" y2="60" stroke="#2b1a10" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="79" y1="56" x2="93" y2="54" stroke="#2b1a10" stroke-width="1.8" stroke-linecap="round"/>
+                            <line x1="79" y1="60" x2="93" y2="61" stroke="#2b1a10" stroke-width="1.8" stroke-linecap="round"/>
+
+                            <ellipse cx="43" cy="79" rx="9" ry="7" fill="#fef3c7" stroke="#2b1a10" stroke-width="2.5"/>
+                            <ellipse cx="75" cy="79" rx="9" ry="7" fill="#fef3c7" stroke="#2b1a10" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="pet-compact-label">Kucing</div>
+
+                    <div class="pet-info-side">
+                        <span class="pet-info-role">Sahabat Istirahat Tenang</span>
+                        <h3 class="pet-info-title">Kucing</h3>
+                        <p class="pet-info-desc">
+                            Kalem dan santai, mengingatkanmu dengan lembut untuk meletakkan ponsel saat mata butuh istirahat.
+                        </p>
+                        <span class="pet-info-cta">Klik untuk pilih Kucing &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. KARTUN ANJING -->
+            <div class="pet-choice-card cartoon-dog" data-pet="anjing" tabindex="0" role="button">
+                <span class="selected-pill">Terpilih &check;</span>
+                <div class="pet-card-inner">
+                    <div class="pet-svg-wrap" id="svg-source-anjing">
+                        <svg viewBox="0 0 115 125" aria-label="Kartun Anjing">
+                            <path class="dog-tail" d="M 34 86 Q 10 74 14 54" fill="none" stroke="#2b1a10" stroke-width="9" stroke-linecap="round"/>
+                            <path class="dog-tail" d="M 34 86 Q 10 74 14 54" fill="none" stroke="#d99b52" stroke-width="5" stroke-linecap="round"/>
+
+                            <ellipse cx="56" cy="84" rx="22" ry="24" fill="#d99b52" stroke="#2b1a10" stroke-width="2.8"/>
+                            <path d="M 38 66 Q 56 73 74 66" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="62" cy="72" r="4" fill="#facc15" stroke="#2b1a10" stroke-width="1.6"/>
+
+                            <ellipse cx="35" cy="44" rx="8" ry="16" transform="rotate(16 35 44)" fill="#6f4423" stroke="#2b1a10" stroke-width="2.5"/>
+                            <ellipse cx="81" cy="44" rx="8" ry="16" transform="rotate(-16 81 44)" fill="#6f4423" stroke="#2b1a10" stroke-width="2.5"/>
+
+                            <circle cx="58" cy="43" r="22" fill="#d99b52" stroke="#2b1a10" stroke-width="2.8"/>
+                            <ellipse cx="62" cy="49" rx="13" ry="10" fill="#fef3c7" stroke="#2b1a10" stroke-width="2"/>
+
+                            <circle cx="51" cy="39" r="3.6" fill="#1f130c"/>
+                            <circle cx="52" cy="38" r="1.2" fill="#ffffff"/>
+                            <circle cx="68" cy="39" r="3.6" fill="#1f130c"/>
+                            <circle cx="69" cy="38" r="1.2" fill="#ffffff"/>
+
+                            <ellipse cx="63" cy="45" rx="4.5" ry="3.2" fill="#2b1a10"/>
+                            <path d="M 59 53 Q 63 63 67 53" fill="#fb7185" stroke="#2b1a10" stroke-width="1.8"/>
+
+                            <ellipse cx="80" cy="76" rx="9" ry="6.5" fill="#fef3c7" stroke="#2b1a10" stroke-width="2.5"/>
+                            <ellipse cx="80" cy="94" rx="9" ry="6.5" fill="#fef3c7" stroke="#2b1a10" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="pet-compact-label">Anjing</div>
+
+                    <div class="pet-info-side">
+                        <span class="pet-info-role">Teman Aktif Penuh Semangat</span>
+                        <h3 class="pet-info-title">Anjing</h3>
+                        <p class="pet-info-desc">
+                            Setia menemani target harianmu dan mengajakmu bergerak menjauh dari layar begitu waktu habis.
+                        </p>
+                        <span class="pet-info-cta">Klik untuk pilih Anjing &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. KARTUN BEBEK -->
+            <div class="pet-choice-card cartoon-duck" data-pet="bebek" tabindex="0" role="button">
+                <span class="selected-pill">Terpilih &check;</span>
+                <div class="pet-card-inner">
+                    <div class="pet-svg-wrap" id="svg-source-bebek">
+                        <svg viewBox="0 0 115 125" aria-label="Kartun Bebek">
+                            <path d="M 48 102 L 45 114 L 36 116 M 45 114 L 51 117" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M 66 102 L 66 114 L 58 116 M 66 114 L 73 116" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <ellipse cx="58" cy="82" rx="23" ry="22" fill="#ffffff" stroke="#2b1a10" stroke-width="2.8"/>
+
+                            <circle cx="54" cy="43" r="19" fill="#ffffff" stroke="#2b1a10" stroke-width="2.8"/>
+                            <path d="M 52 24 Q 56 15 60 24" fill="none" stroke="#2b1a10" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <circle cx="47" cy="40" r="3.4" fill="#1f130c"/>
+                            <circle cx="48" cy="39" r="1.1" fill="#ffffff"/>
+                            <circle cx="56" cy="46" r="3.5" fill="#fecdd3"/>
+
+                            <ellipse cx="34" cy="46" rx="11" ry="5.5" fill="#f97316" stroke="#2b1a10" stroke-width="2.4"/>
+                            <path d="M 26 46 Q 34 49 42 46" fill="none" stroke="#2b1a10" stroke-width="1.6"/>
+
+                            <path class="duck-wing" d="M 56 68 Q 79 66 76 86 Q 63 92 54 82 Z" fill="#f1f5f9" stroke="#2b1a10" stroke-width="2.5" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="pet-compact-label">Bebek</div>
+
+                    <div class="pet-info-side">
+                        <span class="pet-info-role">Pemandu Ritme Santai</span>
+                        <h3 class="pet-info-title">Bebek</h3>
+                        <p class="pet-info-desc">
+                            Ceria dan rileks, membantumu menjaga ritme kerja maupun belajar tetap mengalir tanpa stres.
+                        </p>
+                        <span class="pet-info-cta">Klik untuk pilih Bebek &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAHAP 2: PERTANYAAN FOKUS -->
+        <section class="focus-questions-panel" id="focusQuestionsPanel" hidden>
+            <div class="panel-header">
+                <div class="chosen-cartoon-badge" id="chosenCartoonBadge"></div>
+                <div>
+                    <h2 id="chosenPetHeading">Atur Fokus bersama Monyet</h2>
+                    <p>Lengkapi preferensi di bawah ini agar pendampingmu siap bekerja.</p>
+                </div>
+            </div>
+
+            <form id="optionsForm" novalidate>
+                <input type="hidden" id="selectedPetInput" name="pet" value="">
+
+                <div class="form-group">
+                    <label for="petNameInput">1. Nama Panggilan untuk Hewanmu</label>
+                    <input type="text" id="petNameInput" name="pet_name" value="Brotha" placeholder="Contoh: Brotha, Mochi, Bruno..." maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label>2. Batas Waktu Scrolling Harian</label>
+                    <div class="time-grid">
+                        <label class="time-option">
+                            <input type="radio" name="daily_limit" value="30 Menit">
+                            <span>30 Menit</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="daily_limit" value="1 Jam" checked>
+                            <span>1 Jam</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="daily_limit" value="2 Jam">
+                            <span>2 Jam</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="daily_limit" value="3 Jam">
+                            <span>3 Jam</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="focusAppSelect">3. Apa Fokus Utama yang Ingin Dibatasi?</label>
+                    <select id="focusAppSelect" name="focus_app">
+                        <option value="Video Pendek (TikTok / Reels / Shorts)">Video Pendek (TikTok / Reels / Shorts)</option>
+                        <option value="Media Sosial (Instagram / X / Threads)">Media Sosial (Instagram / X / Threads)</option>
+                        <option value="Streaming & YouTube">Streaming &amp; YouTube</option>
+                        <option value="Berita & Forum Malam Hari">Berita &amp; Forum Malam Hari</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="strictnessSelect">4. Gaya Pengingat saat Waktu Habis</label>
+                    <div class="strictness-row">
+                        <select id="strictnessSelect" name="strictness">
+                            <option value="santai">Lembut &amp; Menenangkan (Cocok untuk istirahat)</option>
+                            <option value="seimbang" selected>Seimbang &amp; Ramah (Pengingat rutin tiap sesi)</option>
+                            <option value="galak">Mode Galak &amp; Tegas (Langsung tegur keras kalau kebablasan)</option>
+                        </select>
+                        <button type="button" id="previewReactionBtn" class="btn-preview-reaction" title="Dengar & lihat contoh reaksi pendamping">
+                            🔊 Coba Reaksi
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="saveOptionsBtn" class="btn-save">Simpan &amp; Aktifkan Pendamping &check;</button>
+            </form>
+
+            <div class="saved-banner" id="savedBanner" hidden>
+                <div class="saved-banner-title">Pengaturan Tersimpan!</div>
+                <p id="savedSummaryText"></p>
+                <a href="Halaman3.html" class="btn-goto-focus">Mulai Sesi Fokus Sekarang &rarr;</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Maskot Monyet + Personal AI Chat (Bisa Digeser, Dilipat, & Quick Prompts) -->
+    <div class="pet-assistant" id="petAssistant" title="Seret maskot untuk memindahkan posisi!">
+        <div class="pet-bubble mode-senang" id="petBubble">
+            <div class="pet-bubble-header">
+                <span class="pet-sender" id="petSender">🤔 Monyet Pemandu</span>
+                <div class="pet-header-actions">
+                    <button type="button" class="pet-mute-btn" id="petMuteBtn" title="Bisukan / Nyalakan Suara">🔊</button>
+                    <button type="button" class="pet-minimize-btn" id="petMinimizeBtn" title="Perkecil obrolan">&minus;</button>
+                </div>
+            </div>
+            <p id="petMessage">Tahan kursor sejenak di atas kartun hewan untuk melihat karakternya, lalu klik untuk mulai!</p>
+
+            <div class="pet-quick-prompts" id="petQuickPrompts">
+                <button type="button" class="quick-chip" data-prompt="Hewan mana yang paling cocok buat aku yang susah berhenti scroll TikTok?">Pilih hewan cocok</button>
+                <button type="button" class="quick-chip" data-prompt="Berapa batas waktu scrolling harian yang ideal?">Saran batas waktu</button>
+                <button type="button" class="quick-chip" data-prompt="Kasih 1 tips cepat biar nggak doomscrolling malam ini">Tips anti-scroll</button>
+            </div>
+
+            <form class="pet-chat-form" id="petChatForm">
+                <input type="text" class="pet-chat-input" id="petChatInput" placeholder="Tanya Personal AI..." autocomplete="off">
+                <button type="submit" class="pet-chat-send" title="Kirim pesan">&#10148;</button>
+            </form>
+        </div>
+
+        <button type="button" class="pet-avatar anim-cool" id="petAvatar" title="Klik untuk buka/tutup obrolan, atau seret untuk geser">
+            <span class="pet-chat-badge" id="petChatBadge" hidden>Chat AI</span>
+            <img id="petImage" src="img/monyet-senang.png" width="118" height="118" draggable="false" alt="Maskot Monyet">
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app-data.js"></script>
+    <script>
+        // =========================================
+        // 1. AMBIL NAMA & EMAIL USER DARI HALAMAN 1
+        // =========================================
+        const params = new URLSearchParams(window.location.search);
+        const namaDariUrl = params.get('username');
+        const emailDariUrl = params.get('email');
+
+        if (namaDariUrl && namaDariUrl.trim()) {
+            localStorage.setItem('pet_username', namaDariUrl.trim());
+        }
+        if (emailDariUrl && emailDariUrl.trim()) {
+            localStorage.setItem('pet_email', emailDariUrl.trim());
+        }
+
+        const namaUser = localStorage.getItem('pet_username') || 'Teman';
+        const emailUser = localStorage.getItem('pet_email') || '';
+        document.getElementById('displayUsername').textContent = namaUser;
+
+        // =========================================
+        // 2. DATA 4 HEWAN & SIMULASI REAKSI
+        // =========================================
+        const dataHewan = {
+            monyet: {
+                nama: 'Monyet',
+                ekspresi: 'senang',
+                pesanMaskot: 'Pilihan mantap! Sekarang isi target fokus dan batas waktumu di bawah ya!',
+                reaksi: {
+                    santai: 'Hei {user}, waktu layarmu sudah cukup nih. Yuk taruh HP sebentar dan tarik napas!',
+                    seimbang: 'Waktunya habis {user}! {panggilan} ingatkan: tutup dulu {app} dan lanjutkan targetmu!',
+                    galak: 'STOP {user}! Jangan scroll terus! Tutup {app} SEKARANG juga sebelum waktumu terbuang!'
+                }
+            },
+            kucing: {
+                nama: 'Kucing',
+                ekspresi: 'info1',
+                pesanMaskot: 'Meow~ Kucing terpilih! Atur batas waktu dan fokus yang ingin dibatasi di bawah.',
+                reaksi: {
+                    santai: 'Meow~ Mata kamu sudah lelah lho {user}. Istirahatkan sejenak dari {app} ya.',
+                    seimbang: 'Meow! Batas waktumu sudah tercapai {user}. {panggilan} ajak kamu rehat dari {app}.',
+                    galak: 'Meow! Cukup {user}, layar dimatikan sekarang! Jangan bandel buka {app} lagi.'
+                }
+            },
+            anjing: {
+                nama: 'Anjing',
+                ekspresi: 'cool',
+                pesanMaskot: 'Guk! Anjing siap menemani! Isi dulu detail fokus harianmu di bawah.',
+                reaksi: {
+                    santai: 'Guk~ Sesi santai selesai {user}! Yuk peregangan badan sebentar menjauh dari layar.',
+                    seimbang: 'Guk! Target waktu tercapai {user}! {panggilan} siap menemanimu keluar dari {app}.',
+                    galak: 'GUK! WAKTU HABIS {user}! Tutup {app} sekarang dan ayo bergerak!'
+                }
+            },
+            bebek: {
+                nama: 'Bebek',
+                ekspresi: 'senang',
+                pesanMaskot: 'Kwek~ Bebek terpilih! Yuk tentukan fokus dan batas waktu layarmu.',
+                reaksi: {
+                    santai: 'Kwek~ Ritme hari ini sudah pas {user}. Yuk istirahat sebentar dari {app}.',
+                    seimbang: 'Kwek! Waktu habis {user}! {panggilan} ingatkan untuk kembali fokus tanpa stres.',
+                    galak: 'KWEK! Berhenti scrolling {user}! Batas {app} sudah lewat, tutup layarnya sekarang!'
+                }
+            }
+        };
+
+        const petAccordion = document.getElementById('petAccordion');
+        const petCards = document.querySelectorAll('.pet-choice-card');
+        const bgImages = document.querySelectorAll('.dynamic-bg-img');
+        const focusQuestionsPanel = document.getElementById('focusQuestionsPanel');
+        const chosenCartoonBadge = document.getElementById('chosenCartoonBadge');
+        const chosenPetHeading = document.getElementById('chosenPetHeading');
+        const selectedPetInput = document.getElementById('selectedPetInput');
+
+        const petNameInput = document.getElementById('petNameInput');
+        const strictnessSelect = document.getElementById('strictnessSelect');
+        const focusAppSelect = document.getElementById('focusAppSelect');
+        const previewReactionBtn = document.getElementById('previewReactionBtn');
+        const optionsForm = document.getElementById('optionsForm');
+        const saveOptionsBtn = document.getElementById('saveOptionsBtn');
+        const savedBanner = document.getElementById('savedBanner');
+        const savedSummaryText = document.getElementById('savedSummaryText');
+
+        const petAssistant = document.getElementById('petAssistant');
+        const petBubble = document.getElementById('petBubble');
+        const petSender = document.getElementById('petSender');
+        const petMessage = document.getElementById('petMessage');
+        const petAvatar = document.getElementById('petAvatar');
+        const petImage = document.getElementById('petImage');
+        const petMuteBtn = document.getElementById('petMuteBtn');
+        const petMinimizeBtn = document.getElementById('petMinimizeBtn');
+        const petChatBadge = document.getElementById('petChatBadge');
+        const petQuickPrompts = document.getElementById('petQuickPrompts');
+        const petChatForm = document.getElementById('petChatForm');
+        const petChatInput = document.getElementById('petChatInput');
+
+        let hewanTerpilihAktif = '';
+        let hoverTimer = null;
+        const JEDA_HOVER_MS = 280;
+
+        function gantiBackground(kodeHewan) {
+            const targetId = `bg-${kodeHewan}`;
+            bgImages.forEach((img) => {
+                img.classList.toggle('active', img.id === targetId);
+            });
+        }
+
+        const gambarEkspresi = {
+            info1: 'img/monyet-info.png',
+            senang: 'img/monyet-senang.png',
+            marah: 'img/monyet-marah.png',
+            cool: 'img/monyet-cool.png'
+        };
+
+        const suaraEkspresi = {
+            info1: 'audio/monyet-info1.mpeg',
+            senang: 'audio/monyet-senang.mpeg',
+            marah: 'audio/monyet-marah.mpeg',
+            cool: 'audio/monyet-cool.mpeg'
+        };
+
+        let suaraDibisukan = false;
+        let audioAktif = null;
+        let modeSekarang = 'senang';
+
+        function bukaGelembungChat() {
+            petBubble.classList.remove('minimized');
+            petChatBadge.hidden = true;
+        }
+
+        function lipatGelembungChat() {
+            petBubble.classList.add('minimized');
+            petChatBadge.hidden = false;
+        }
+
+        petMinimizeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            lipatGelembungChat();
+        });
+
+        if (window.matchMedia('(max-width: 1024px)').matches) {
+            lipatGelembungChat();
+        }
+
+        petMuteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            suaraDibisukan = !suaraDibisukan;
+            petMuteBtn.textContent = suaraDibisukan ? '🔇' : '🔊';
+            petMuteBtn.classList.toggle('muted', suaraDibisukan);
+            if (suaraDibisukan && audioAktif) {
+                audioAktif.pause();
+            } else if (!suaraDibisukan) {
+                putarSuara(modeSekarang);
+            }
+        });
+
+        function putarSuara(mode) {
+            if (suaraDibisukan) return;
+            if (audioAktif) {
+                audioAktif.pause();
+                audioAktif.currentTime = 0;
+            }
+            const audio = new Audio(suaraEkspresi[mode] || suaraEkspresi.info1);
+            audio.volume = 0.8;
+            audioAktif = audio;
+            audio.play().catch(() => {});
+        }
+
+        function setEkspresiMaskot(mode, pengirim, teks, bunyi = true, buka = true) {
+            if (buka) bukaGelembungChat();
+            modeSekarang = mode;
+            petImage.src = gambarEkspresi[mode] || gambarEkspresi.senang;
+            petSender.textContent = pengirim;
+            petMessage.textContent = teks;
+
+            petBubble.classList.remove('mode-info1', 'mode-senang', 'mode-marah', 'mode-cool', 'pop');
+            petAvatar.classList.remove('anim-marah', 'anim-cool');
+            void petBubble.offsetWidth;
+
+            petBubble.classList.add(`mode-${mode}`, 'pop');
+            if (mode === 'marah') petAvatar.classList.add('anim-marah');
+            if (mode === 'cool' || mode === 'senang') petAvatar.classList.add('anim-cool');
+
+            if (bunyi) putarSuara(mode);
+        }
+
+        function pilihHewan(kodeHewan, autoScroll = true, bunyi = true) {
+            const info = dataHewan[kodeHewan];
+            if (!info) return;
+
+            clearTimeout(hoverTimer);
+            petAccordion.classList.remove('has-hover');
+            petCards.forEach((c) => c.classList.remove('hovered'));
+
+            hewanTerpilihAktif = kodeHewan;
+            gantiBackground(kodeHewan);
+
+            petAccordion.classList.add('has-selection');
+            petCards.forEach((card) => {
+                card.classList.toggle('selected', card.dataset.pet === kodeHewan);
+            });
+
+            selectedPetInput.value = kodeHewan;
+            const sumberSvg = document.getElementById(`svg-source-${kodeHewan}`);
+            if (sumberSvg) {
+                chosenCartoonBadge.innerHTML = sumberSvg.innerHTML;
+            }
+            chosenPetHeading.textContent = `Atur Fokus bersama ${info.nama}`;
+
+            const baruMuncul = focusQuestionsPanel.hidden;
+            focusQuestionsPanel.hidden = false;
+            savedBanner.hidden = true;
+
+            if (baruMuncul && autoScroll) {
+                setTimeout(() => {
+                    focusQuestionsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+
+            setEkspresiMaskot(info.ekspresi, `Pilihan: ${info.nama}`, info.pesanMaskot, bunyi, !window.matchMedia('(max-width: 680px)').matches);
+        }
+
+        petCards.forEach((card) => {
+            const kode = card.dataset.pet;
+
+            card.addEventListener('mouseenter', () => {
+                clearTimeout(hoverTimer);
+                hoverTimer = setTimeout(() => {
+                    petCards.forEach((c) => c.classList.remove('hovered'));
+                    card.classList.add('hovered');
+                    petAccordion.classList.add('has-hover');
+                    gantiBackground(kode);
+                }, JEDA_HOVER_MS);
+            });
+
+            card.addEventListener('mouseleave', () => {
+                clearTimeout(hoverTimer);
+                card.classList.remove('hovered');
+            });
+
+            card.addEventListener('click', () => pilihHewan(kode, true, true));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    pilihHewan(kode, true, true);
+                }
+            });
+        });
+
+        petAccordion.addEventListener('mouseleave', () => {
+            clearTimeout(hoverTimer);
+            petAccordion.classList.remove('has-hover');
+            petCards.forEach((c) => c.classList.remove('hovered'));
+            if (hewanTerpilihAktif) {
+                gantiBackground(hewanTerpilihAktif);
+            }
+        });
+
+        // =========================================
+        // 3. TOMBOL LIVE PREVIEW REAKSI PENDAMPING
+        // =========================================
+        previewReactionBtn.addEventListener('click', () => {
+            const hewan = selectedPetInput.value || 'monyet';
+            const gaya = strictnessSelect.value;
+            const panggilan = petNameInput.value.trim() || 'Brotha';
+            const app = focusAppSelect.value.split('(')[0].trim();
+
+            const modeEkspresi = gaya === 'galak' ? 'marah' : (gaya === 'santai' ? 'info1' : 'cool');
+            const template = dataHewan[hewan].reaksi[gaya];
+            const kalimat = template
+                .replace('{user}', namaUser)
+                .replace('{panggilan}', panggilan)
+                .replace('{app}', app);
+
+            setEkspresiMaskot(
+                modeEkspresi,
+                `Pratinjau ${dataHewan[hewan].nama} (${gaya.toUpperCase()})`,
+                kalimat,
+                true
+            );
+        });
+
+        // =========================================
+        // 4. SIMPAN PENGATURAN KE JSON & LOCALSTORAGE
+        // =========================================
+        optionsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const hewan = selectedPetInput.value || 'monyet';
+            const batasWaktu = document.querySelector('input[name="daily_limit"]:checked')?.value || '1 Jam';
+            const panggilan = petNameInput.value.trim() || 'Brotha';
+            const gayaText = strictnessSelect.options[strictnessSelect.selectedIndex].text.split('(')[0].trim();
+            const fokusApp = focusAppSelect.value;
+
+            const profilPet = {
+                username: namaUser,
+                email: emailUser,
+                pet: hewan,
+                petName: panggilan,
+                dailyLimit: batasWaktu,
+                strictness: strictnessSelect.value,
+                focusApp: fokusApp,
+                ageGroup: 'remaja'
+            };
+
+            saveOptionsBtn.disabled = true;
+            saveOptionsBtn.textContent = 'Menyimpan Pengaturan...';
+
+            let statusServer = 'tersimpan di browser';
+            try {
+                const hasil = await AppData.simpanProfil(profilPet);
+                if (hasil && hasil.ok) {
+                    statusServer = 'tersimpan permanen ke Supabase';
+                } else if (AppData.isConfigured) {
+                    statusServer = 'tersimpan di browser (login dulu untuk sinkron)';
+                }
+            } catch (err) {
+                statusServer = 'tersimpan di browser (gagal sinkron ke Supabase)';
+            }
+
+            saveOptionsBtn.disabled = false;
+            saveOptionsBtn.innerHTML = 'Simpan &amp; Aktifkan Pendamping &check;';
+
+            savedSummaryText.innerHTML =
+                `Halo <strong>${namaUser}</strong>, <strong>${dataHewan[hewan].nama} (${panggilan})</strong> ` +
+                `kini aktif (${statusServer}) dengan batas <strong>${batasWaktu}</strong> (${gayaText}) untuk mengontrol ` +
+                `<strong>${fokusApp}</strong>.`;
+
+            savedBanner.hidden = false;
+            savedBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            setEkspresiMaskot(
+                'cool',
+                'Pengaturan Tersimpan!',
+                `Beres ${namaUser}! Klik tombol hijau "Mulai Sesi Fokus Sekarang" untuk masuk ke ruang timer!`,
+                true,
+                !window.matchMedia('(max-width: 680px)').matches
+            );
+        });
+
+        // =========================================
+        // 5. PERSONAL AI CHAT & QUICK PROMPTS
+        // =========================================
+        async function kirimPesanAI(pesan) {
+            if (!pesan) return;
+            const hewan = selectedPetInput.value || 'monyet';
+            const panggilan = petNameInput.value.trim() || 'Brotha';
+
+            setEkspresiMaskot('info1', `🤖 ${panggilan} (${dataHewan[hewan].nama})`, 'Sebentar ya, lagi mikir...', false);
+
+            try {
+                const data = await AppData.chat({
+                    pesan: pesan,
+                    username: namaUser,
+                    pet: hewan,
+                    petName: panggilan
+                });
+                setEkspresiMaskot(data.ekspresi || 'cool', `🤖 ${panggilan} (${dataHewan[hewan].nama})`, data.balasan, true);
+            } catch (err) {
+                setEkspresiMaskot(
+                    'info1',
+                    '🤖 Personal AI (Mode Lokal)',
+                    'Buka lewat http://127.0.0.1 (saat pet_launcher.py / Contoh.py berjalan) agar obrolan AI & simpan data aktif penuh ya!',
+                    true
+                );
+            }
+        }
+
+        petChatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pesan = petChatInput.value.trim();
+            petChatInput.value = '';
+            kirimPesanAI(pesan);
+        });
+
+        petQuickPrompts.addEventListener('click', (e) => {
+            const chip = e.target.closest('.quick-chip');
+            if (!chip) return;
+            kirimPesanAI(chip.dataset.prompt);
+        });
+
+        // =========================================
+        // 6. FITUR SERET (DRAG) MASKOT DI LAYAR
+        // =========================================
+        let sedangSeret = false;
+        let sudahBergeser = false;
+        let awalX = 0, awalY = 0, posisiKiri = 0, posisiAtas = 0;
+
+        petAssistant.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('input, button:not(#petAvatar)')) return;
+            sedangSeret = true;
+            sudahBergeser = false;
+            const rect = petAssistant.getBoundingClientRect();
+            awalX = e.clientX;
+            awalY = e.clientY;
+            posisiKiri = rect.left;
+            posisiAtas = rect.top;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!sedangSeret) return;
+            const dx = e.clientX - awalX;
+            const dy = e.clientY - awalY;
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+                sudahBergeser = true;
+                petAssistant.style.left = `${Math.max(8, Math.min(window.innerWidth - 140, posisiKiri + dx))}px`;
+                petAssistant.style.top = `${Math.max(8, Math.min(window.innerHeight - 140, posisiAtas + dy))}px`;
+                petAssistant.style.right = 'auto';
+                petAssistant.style.bottom = 'auto';
+            }
+        });
+
+        window.addEventListener('pointerup', () => {
+            sedangSeret = false;
+        });
+
+        petAvatar.addEventListener('click', () => {
+            if (sudahBergeser) return;
+            if (petBubble.classList.contains('minimized')) {
+                bukaGelembungChat();
+            } else {
+                setEkspresiMaskot(
+                    'senang',
+                    '☝️ Monyet Pemandu',
+                    'Tahan kursor sejenak di atas kartun hewan untuk melihat karakternya, atau klik tombol "−" untuk melipat kotak ini!',
+                    true
+                );
+            }
+        });
+
+        // =========================================
+        // 7. MUAT OTOMATIS PROFIL TERAKHIR JIKA ADA
+        // =========================================
+        const profilLama = localStorage.getItem('anti_doomscroll_profile');
+        if (profilLama) {
+            try {
+                const data = JSON.parse(profilLama);
+                if (data.petName) petNameInput.value = data.petName;
+                if (data.dailyLimit) {
+                    const rTime = document.querySelector(`input[name="daily_limit"][value="${data.dailyLimit}"]`);
+                    if (rTime) rTime.checked = true;
+                }
+                if (data.strictness) strictnessSelect.value = data.strictness;
+                if (data.focusApp) focusAppSelect.value = data.focusApp;
+                if (data.pet && dataHewan[data.pet]) {
+                    pilihHewan(data.pet, false, false);
+                }
+            } catch (err) {}
+        }
+
+        // Ambil profil terbaru dari Supabase (jika login & terkonfigurasi)
+        if (AppData.isConfigured) {
+            AppData.muatProfil().then((data) => {
+                if (!data || !data.pet || !dataHewan[data.pet]) return;
+                if (data.petName) petNameInput.value = data.petName;
+                if (data.dailyLimit) {
+                    const rTime = document.querySelector(`input[name="daily_limit"][value="${data.dailyLimit}"]`);
+                    if (rTime) rTime.checked = true;
+                }
+                if (data.strictness) strictnessSelect.value = data.strictness;
+                if (data.focusApp) focusAppSelect.value = data.focusApp;
+                pilihHewan(data.pet, false, false);
+            }).catch(() => {});
+        }
+    </script>
+
+</body>
+</html>

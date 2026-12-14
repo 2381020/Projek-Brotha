@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.penv/
+venv/
+.venv/
+
+# Konfigurasi lokal / data sensitif
+.env
+.env.*
+pet_config.json
+data_pengguna.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel
+.vercel

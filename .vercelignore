@@ -1,0 +1,10 @@
+# File yang tidak perlu di-deploy ke Vercel (versi web statis + Supabase).
+# Desktop pet tetap dijalankan lokal di Windows.
+*.py
+requirements.txt
+supabase/
+pet_config.json
+data_pengguna.json
+*.example.json
+__pycache__/
+*.pyc
