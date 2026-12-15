@@ -1,3 +1,7 @@
+# Dependensi & hasil build (dipasang ulang oleh npm / Vercel)
+node_modules/
+dist/
+
 # Python
 __pycache__/
 *.pyc

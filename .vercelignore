@@ -1,5 +1,7 @@
 # File yang tidak perlu di-deploy ke Vercel (versi web statis + Supabase).
 # Desktop pet tetap dijalankan lokal di Windows.
+node_modules/
+dist/
 *.py
 requirements.txt
 supabase/

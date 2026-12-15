@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "npm@11.6.1",
   "scripts": {
     "dev": "vite --port 3000 --host 0.0.0.0",
     "start": "node server.js",
