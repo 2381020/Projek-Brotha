@@ -3,13 +3,26 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anti-Doomscrolling Pet</title>
+    <title>PawFocus Desktop</title>
     <meta name="description" content="A cozy virtual pet focus companion that helps you step away from endless scrolling and build calmer daily screen habits." />
-    <meta property="og:title" content="Anti-Doomscrolling Pet" />
+    <meta property="og:title" content="PawFocus Desktop" />
     <meta property="og:description" content="A cozy virtual pet focus companion that helps you step away from endless scrolling and build calmer daily screen habits." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('pawfocus-theme');
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
 </head>
 <body>
     <div id="root"></div>

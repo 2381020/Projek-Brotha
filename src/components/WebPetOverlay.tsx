@@ -218,8 +218,8 @@ export const WebPetOverlay = forwardRef<WebPetHandle, WebPetOverlayProps>(functi
   );
 
   useEffect(() => {
-    const SPRITE_W = 86;
-    const maxX = Math.max(20, window.innerWidth - SPRITE_W - 20);
+    const PET_W = 240;
+    const maxX = Math.max(20, window.innerWidth - PET_W - 16);
     physRef.current.x = Math.min(maxX, Math.max(24, Math.round(window.innerWidth * 0.16)));
 
     triggerSpeech(formatSentence('{suara} {petName} is patrolling your screen.'), 4.0);
@@ -242,7 +242,7 @@ export const WebPetOverlay = forwardRef<WebPetHandle, WebPetOverlayProps>(functi
       lastTick = now;
 
       const s = physRef.current;
-      const boundMaxX = Math.max(20, window.innerWidth - SPRITE_W - 20);
+      const boundMaxX = Math.max(20, window.innerWidth - PET_W - 16);
 
       if (s.speechTimer > 0) {
         s.speechTimer -= dt;
@@ -335,7 +335,7 @@ export const WebPetOverlay = forwardRef<WebPetHandle, WebPetOverlayProps>(functi
     rafId = window.requestAnimationFrame(tick);
 
     const onResize = () => {
-      const boundMaxX = Math.max(20, window.innerWidth - SPRITE_W - 20);
+      const boundMaxX = Math.max(20, window.innerWidth - PET_W - 16);
       if (physRef.current.x > boundMaxX) physRef.current.x = boundMaxX;
     };
     window.addEventListener('resize', onResize);
@@ -348,7 +348,7 @@ export const WebPetOverlay = forwardRef<WebPetHandle, WebPetOverlayProps>(functi
   }, [formatSentence, triggerSpeech]);
 
   useEffect(() => {
-    const SPRITE_W = 86;
+    const PET_W = 240;
 
     const onPointerMove = (e: globalThis.PointerEvent) => {
       const d = dragRef.current;
@@ -362,7 +362,7 @@ export const WebPetOverlay = forwardRef<WebPetHandle, WebPetOverlayProps>(functi
       }
       if (!d.moved) return;
 
-      const boundMaxX = Math.max(20, window.innerWidth - SPRITE_W - 20);
+      const boundMaxX = Math.max(20, window.innerWidth - PET_W - 16);
       const boundMaxY = Math.max(60, window.innerHeight - 130);
       physRef.current.x = Math.max(12, Math.min(boundMaxX, d.startPetX + dx));
       physRef.current.y = Math.max(0, Math.min(boundMaxY, d.startPetY - dy));

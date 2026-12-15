@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Check, Clock } from 'lucide-react';
+import { ArrowRight, Check, PawPrint, Sparkles, Wand2 } from 'lucide-react';
 import { FloatingPetAssistant, type FloatingPetAssistantHandle } from '../components/FloatingPetAssistant';
 import { OnboardingStepper } from '../components/OnboardingStepper';
+import { ThemeToggle } from '../components/ThemeToggle';
 import {
   COMPANION_DATA,
   COMPANION_LIST,
@@ -36,6 +37,11 @@ const SESSION_DURATION_PRESETS = [
 ];
 
 const FOCUS_DIAL_CIRCUMFERENCE = 464.96;
+
+const radioChip =
+  'inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl border px-4 text-sm font-medium tabular-nums transition-all ' +
+  'border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--text-secondary)] hover:border-[var(--accent)]/40 hover:bg-[var(--surface-3)] ' +
+  'peer-checked:border-[var(--accent)] peer-checked:bg-[var(--accent)]/15 peer-checked:text-[var(--accent-text-bright)] peer-checked:font-semibold peer-checked:shadow-[0_0_18px_-6px_rgba(52,211,153,0.8)]';
 
 export function SetupPage() {
   const navigate = useNavigate();
@@ -90,7 +96,7 @@ export function SetupPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    document.title = 'Companion & Focus World - Anti-Doomscrolling Pet';
+    document.title = 'Companion & Focus World - PawFocus Desktop';
   }, []);
 
   useEffect(() => {
@@ -242,31 +248,33 @@ export function SetupPage() {
   };
 
   return (
-    <div className="page-options relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#17251D] text-[#F5F0E5] antialiased">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-36 left-1/3 h-[480px] w-[480px] rounded-full bg-[#D7AC70]/12 blur-[130px]" />
-        <div className="absolute -bottom-44 right-1/4 h-[520px] w-[520px] rounded-full bg-[#304B37]/45 blur-[130px]" />
-      </div>
+    <div className="app-shell flex min-h-screen flex-col justify-between overflow-x-hidden">
+      <div className="app-orb app-orb--mint -top-40 left-[16%] h-[420px] w-[420px]" aria-hidden="true" />
+      <div className="app-orb app-orb--gold -top-28 right-[10%] h-[360px] w-[360px]" aria-hidden="true" />
 
-      <header className="relative z-10 mx-auto flex w-full max-w-[1140px] items-center justify-between gap-8 px-5 pt-6 pb-4 sm:px-8">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 pt-6 pb-4 sm:gap-8 sm:px-8">
         <Link
           to="/"
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg text-[#F5F0E5] no-underline focus-visible:outline-2 focus-visible:outline-[#D7AC70]"
+          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-2xl text-[var(--text-primary)] no-underline focus-visible:outline-2 focus-visible:outline-[var(--accent-text)]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D7AC70]/40 bg-[#304B37] text-[#D7AC70]">
-            <Clock className="h-4 w-4" aria-hidden="true" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-strong)] text-[var(--on-accent)] shadow-[0_8px_24px_-8px_rgba(52,211,153,0.8)]">
+            <PawPrint className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-[#F5F0E5]">
-            Anti-Doomscrolling Pet
+          <span className="text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
+            PawFocus <span className="hidden font-normal text-[var(--text-muted)] sm:inline">Desktop</span>
           </span>
         </Link>
 
-        <span className="shrink-0 whitespace-nowrap text-xs text-[#E9C9AD]/85">
-          Traveler: <strong className="font-semibold text-[#F5F0E5]">{username}</strong>
-        </span>
+        <div className="flex min-w-0 items-center gap-2">
+          <ThemeToggle />
+          <span className="chip max-w-[34vw] sm:max-w-none">
+            <span className="hidden text-[var(--text-muted)] sm:inline">Traveler</span>
+            <strong className="min-w-0 truncate font-semibold text-[var(--text-primary)]">{username}</strong>
+          </span>
+        </div>
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[1140px] flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-6">
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-6">
         <div className="mx-auto mb-8 w-full max-w-[680px]">
           <OnboardingStepper
             activeStep={step}
@@ -287,10 +295,14 @@ export function SetupPage() {
               className={`${stepDirection === 'forward' ? 'step-scene-enter' : 'step-back-enter'} space-y-8`}
             >
               <header className="mx-auto max-w-xl space-y-2 text-center">
-                <h1 className="font-editorial text-balance text-3xl font-semibold tracking-tight text-[#F5F0E5] sm:text-4xl">
+                <span className="chip chip-mint mx-auto">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  Step 2 · Companion
+                </span>
+                <h1 className="font-editorial text-balance text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
                   Choose your companion
                 </h1>
-                <p className="text-sm leading-relaxed text-[#E9C9AD]/85 sm:text-[15px]">
+                <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
                   Pick the friend who will keep watch beside you and cheer on every focused block.
                 </p>
               </header>
@@ -311,19 +323,19 @@ export function SetupPage() {
                       onClick={() => handleSelectPet(item.code)}
                       onKeyDown={(e) => handleCardKeyDown(e, item.code)}
                       style={{ animationDelay: `${idx * 45}ms` }}
-                      className={`pet-choice-card stagger-item group relative flex cursor-pointer flex-col rounded-2xl p-3.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#D7AC70] ${
+                      className={`pet-choice-card stagger-item group relative flex cursor-pointer flex-col overflow-hidden rounded-[24px] p-3.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--accent-text)] ${
                         isSelected
-                          ? 'selected -translate-y-1 border-2 border-[#D7AC70] bg-[#233A2C] shadow-[0_0_34px_rgba(215,172,112,0.26)]'
-                          : 'border border-[#78947A]/25 bg-[#1F3227] hover:-translate-y-0.5 hover:border-[#D7AC70]/55'
+                          ? 'selected -translate-y-1 border border-[var(--accent)]/70 bg-[var(--surface-solid-2)]/70 shadow-[0_0_40px_-8px_rgba(52,211,153,0.55)] backdrop-blur-xl'
+                          : 'glass soft grayscale border-[var(--hairline)] hover:-translate-y-1 hover:border-[var(--accent)]/40 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)]'
                       }`}
                     >
                       {isSelected && (
-                        <span className="selected-check absolute top-5 right-5 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-[#D7AC70] text-[#17251D] shadow-md">
-                          <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="selected-check absolute top-5 right-5 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-strong)] text-[var(--on-accent)] shadow-[0_4px_16px_rgba(52,211,153,0.5)]">
+                          <Check className="h-3.5 w-3.5" strokeWidth={2.8} aria-hidden="true" />
                         </span>
                       )}
 
-                      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#17251D]">
+                      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[var(--scrim)]">
                         <div className="character-idle-float h-full w-full">
                           <img
                             src={item.portrait3d}
@@ -334,26 +346,23 @@ export function SetupPage() {
                               target.onerror = null;
                               target.src = item.dashboardPortrait;
                             }}
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 group-hover:grayscale-0"
                           />
                         </div>
                       </div>
 
                       <div className="px-1 pt-3.5">
-                        <h3 className="font-editorial text-lg font-semibold text-[#F5F0E5]">{item.nama}</h3>
-                        <p className="mt-0.5 text-xs text-[#E9C9AD]/85">{item.tagline}</p>
+                        <h3 className="font-editorial text-lg font-semibold text-[var(--text-primary)]">{item.nama}</h3>
+                        <p className="mt-0.5 text-xs text-[var(--text-muted)]">{item.tagline}</p>
                       </div>
                     </div>
                   );
                 })}
               </div>
 
-              <div className="mx-auto max-w-[760px] rounded-2xl border border-[#D7AC70]/30 bg-[#F5F0E5] p-6 text-[#17251D] shadow-[0_24px_60px_rgba(0,0,0,0.42)] sm:p-7">
+              <div className="glass-strong mx-auto max-w-[760px] rounded-[24px] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:p-7">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div className="flex-1">
-                    <label htmlFor="petNameInput" className="mb-1.5 block text-sm font-semibold text-[#17251D]">
-                      Give your companion a name
-                    </label>
                     <input
                       type="text"
                       id="petNameInput"
@@ -365,25 +374,22 @@ export function SetupPage() {
                       }}
                       placeholder="e.g. Brotha, Mochi, Bruno"
                       maxLength={20}
-                      className="h-11 w-full rounded-xl border border-[#78947A]/35 bg-white/90 px-4 text-sm font-medium text-[#17251D] placeholder:text-[#78947A] transition-all hover:border-[#304B37]/60 focus:border-[#304B37] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                      className="input-glass h-12"
                     />
-                    <p className="mt-2 text-xs text-[#304B37]">
+                    <p className="mt-2 text-xs text-[var(--text-muted)]">
                       Your {companion.nama} companion will join every session as{' '}
-                      <strong className="font-semibold text-[#17251D]">{resolvedPetName}</strong>.
+                      <strong className="font-semibold text-[var(--accent-text-soft)]">{resolvedPetName}</strong>.
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between gap-3 sm:justify-end">
-                    <Link
-                      to="/"
-                      className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-xl border border-[#78947A]/35 bg-white/75 px-5 text-sm font-medium text-[#17251D] transition-colors hover:bg-white"
-                    >
+                    <Link to="/" className="btn btn-secondary h-11 px-5">
                       Back
                     </Link>
                     <button
                       type="button"
                       onClick={() => goToStep(3)}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#304B37] px-6 text-sm font-semibold text-[#F5F0E5] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#17251D]"
+                      className="btn btn-primary h-11 px-6"
                     >
                       <span>Continue</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -400,57 +406,63 @@ export function SetupPage() {
               className={stepDirection === 'forward' ? 'step-forward-enter' : 'step-back-enter'}
             >
               <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-9">
-                <aside className="space-y-6 rounded-2xl border border-[#78947A]/25 bg-[#1F3227] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:p-7 lg:col-span-5">
+                <aside className="glass space-y-6 rounded-[24px] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)] sm:p-7 lg:col-span-5">
                   <div className="space-y-2 text-center">
-                    <p className="text-xs font-semibold tracking-wide text-[#D7AC70]">Focus Rhythm Dial</p>
+                    <p className="text-xs font-semibold tracking-wide text-[var(--accent-text-soft)]">Focus Rhythm Dial</p>
                     <div className="relative mx-auto flex h-44 w-44 items-center justify-center">
                       <svg viewBox="0 0 176 176" className="h-full w-full -rotate-90" aria-hidden="true">
-                        <circle cx="88" cy="88" r="74" fill="none" stroke="#304B37" strokeWidth="8" />
+                        <circle cx="88" cy="88" r="74" fill="none" style={{ stroke: 'var(--hairline)' }} strokeWidth="8" />
                         <circle
                           cx="88"
                           cy="88"
                           r="74"
                           fill="none"
-                          stroke="#D7AC70"
+                          stroke="url(#dialGrad)"
                           strokeWidth="8"
                           strokeLinecap="round"
                           strokeDasharray={FOCUS_DIAL_CIRCUMFERENCE}
                           strokeDashoffset={dialOffset}
                           className="focus-ring-progress"
                         />
+                        <defs>
+                          <linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#34D399" />
+                            <stop offset="100%" stopColor="#E9C08A" />
+                          </linearGradient>
+                        </defs>
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span className="font-editorial text-4xl font-semibold text-[#F5F0E5] tabular-nums">
+                        <span className="font-editorial text-4xl font-semibold text-[var(--text-primary)] tabular-nums">
                           {sessionDurationMin}
                         </span>
-                        <span className="mt-0.5 text-xs font-medium text-[#E9C9AD]">minutes focus</span>
+                        <span className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">minutes focus</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2.5">
                     <div className="flex items-baseline justify-between gap-4">
-                      <span className="text-xs font-medium text-[#78947A]">Session balance</span>
-                      <span className="text-xs font-semibold text-[#D7AC70] tabular-nums">
+                      <span className="text-xs font-medium text-[var(--text-muted)]">Session balance</span>
+                      <span className="text-xs font-semibold text-[var(--accent-text-bright)] tabular-nums">
                         {sessionDurationMin} min focus &middot; {breakDurationMin} min break
                       </span>
                     </div>
-                    <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#17251D]">
+                    <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
                       <div
-                        className="h-full bg-[#D7AC70] transition-all duration-300"
+                        className="h-full bg-gradient-to-r from-[var(--accent-strong)] to-[var(--accent)] transition-all duration-300"
                         style={{ width: `${focusRatioPct}%` }}
                       />
                       <div
-                        className="h-full bg-[#78947A] transition-all duration-300"
+                        className="h-full bg-[var(--gold)]/70 transition-all duration-300"
                         style={{ width: `${breakRatioPct}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 border-t border-[#78947A]/20 pt-5">
+                  <div className="flex items-center gap-4 border-t border-[var(--hairline)] pt-5">
                     <div
                       key={reactionPopKey}
-                      className="pet-react-pop h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#D7AC70]/55 bg-[#17251D] shadow-[0_0_24px_rgba(215,172,112,0.24)]"
+                      className="pet-react-pop h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[var(--accent)]/40 bg-[var(--scrim)] shadow-[0_0_24px_-4px_rgba(52,211,153,0.5)]"
                     >
                       <img
                         src={companion.portrait3d}
@@ -465,30 +477,30 @@ export function SetupPage() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#D7AC70]">
+                      <p className="text-xs font-semibold text-[var(--accent-text-soft)]">
                         {resolvedPetName} &middot; {companion.nama}
                       </p>
-                      <p className="mt-1 text-sm leading-relaxed text-[#F5F0E5]/90">
+                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                         {customReaction || defaultReactionText}
                       </p>
                     </div>
                   </div>
                 </aside>
 
-                <div className="space-y-8 rounded-2xl border border-[#D7AC70]/30 bg-[#F5F0E5] p-6 text-[#17251D] shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8 lg:col-span-7">
+                <div className="glass-strong space-y-8 rounded-[24px] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:p-8 lg:col-span-7">
                   <header className="space-y-1.5">
-                    <h1 className="font-editorial text-balance text-2xl font-semibold tracking-tight text-[#17251D] sm:text-3xl">
+                    <h1 className="font-editorial text-balance text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
                       Shape your focus routine
                     </h1>
-                    <p className="text-sm leading-relaxed text-[#304B37]">
+                    <p className="text-sm leading-relaxed text-[var(--text-muted)]">
                       Choose your daily screen boundary, focus duration, and companion reminder style.
                     </p>
                   </header>
 
                   <div className="space-y-3">
                     <div>
-                      <span className="block text-sm font-semibold text-[#17251D]">Daily usage limit</span>
-                      <p className="mt-0.5 text-xs text-[#304B37]/80">
+                      <span className="block text-sm font-semibold text-[var(--text-primary)]">Daily usage limit</span>
+                      <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                         Total daily screen time before your companion asks you to pause.
                       </p>
                     </div>
@@ -516,9 +528,7 @@ export function SetupPage() {
                               }}
                               className="peer sr-only"
                             />
-                            <span className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl border border-[#78947A]/30 bg-white/80 px-4 text-sm font-medium text-[#17251D] tabular-nums transition-all hover:border-[#304B37]/60 hover:bg-white peer-checked:border-[#304B37] peer-checked:bg-[#304B37] peer-checked:font-semibold peer-checked:text-[#F5F0E5] peer-checked:shadow-sm">
-                              {opt.label}
-                            </span>
+                            <span className={radioChip}>{opt.label}</span>
                           </label>
                         );
                       })}
@@ -534,18 +544,18 @@ export function SetupPage() {
                             step={15}
                             value={customDailyMinutes}
                             onChange={(e) => setCustomDailyMinutes(parseInt(e.target.value, 10) || 45)}
-                            className="h-11 w-28 rounded-xl border border-[#78947A]/35 bg-white px-3.5 text-sm font-medium text-[#17251D] tabular-nums focus:border-[#304B37] focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                            className="input-glass h-11 w-28 tabular-nums"
                           />
-                          <span className="text-sm text-[#304B37]">minutes per day</span>
+                          <span className="text-sm text-[var(--text-muted)]">minutes per day</span>
                         </div>
                       </div>
                     )}
                   </div>
 
-                  <div className="space-y-3 border-t border-[#78947A]/20 pt-6">
+                  <div className="space-y-3 border-t border-[var(--hairline)] pt-6">
                     <div>
-                      <span className="block text-sm font-semibold text-[#17251D]">Focus session length</span>
-                      <p className="mt-0.5 text-xs text-[#304B37]/80">
+                      <span className="block text-sm font-semibold text-[var(--text-primary)]">Focus session length</span>
+                      <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                         Select how long each uninterrupted session lasts.
                       </p>
                     </div>
@@ -565,9 +575,7 @@ export function SetupPage() {
                             }}
                             className="peer sr-only"
                           />
-                          <span className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl border border-[#78947A]/30 bg-white/80 px-4 text-sm font-medium text-[#17251D] tabular-nums transition-all hover:border-[#304B37]/60 hover:bg-white peer-checked:border-[#304B37] peer-checked:bg-[#304B37] peer-checked:font-semibold peer-checked:text-[#F5F0E5] peer-checked:shadow-sm">
-                            {opt.label}
-                          </span>
+                          <span className={radioChip}>{opt.label}</span>
                         </label>
                       ))}
                     </div>
@@ -585,21 +593,18 @@ export function SetupPage() {
                               setCustomSessionMinutes(parseInt(e.target.value, 10) || 20);
                               setCustomReaction(null);
                             }}
-                            className="h-11 w-28 rounded-xl border border-[#78947A]/35 bg-white px-3.5 text-sm font-medium text-[#17251D] tabular-nums focus:border-[#304B37] focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                            className="input-glass h-11 w-28 tabular-nums"
                           />
-                          <span className="text-sm text-[#304B37]">minutes per session</span>
+                          <span className="text-sm text-[var(--text-muted)]">minutes per session</span>
                         </div>
                       </div>
                     )}
                   </div>
 
-                  <div className="space-y-5 border-t border-[#78947A]/20 pt-6">
+                  <div className="space-y-5 border-t border-[var(--hairline)] pt-6">
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <div>
-                        <label
-                          htmlFor="breakDurationSelect"
-                          className="mb-1.5 block text-sm font-semibold text-[#17251D]"
-                        >
+                        <label htmlFor="breakDurationSelect" className="label-glass">
                           Break duration
                         </label>
                         <select
@@ -610,7 +615,7 @@ export function SetupPage() {
                             setCustomReaction(null);
                             setReactionPopKey((k) => k + 1);
                           }}
-                          className="h-11 w-full rounded-xl border border-[#78947A]/35 bg-white px-3.5 text-sm text-[#17251D] focus:border-[#304B37] focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                          className="select-glass"
                         >
                           <option value={5}>5 minutes</option>
                           <option value={10}>10 minutes</option>
@@ -619,10 +624,7 @@ export function SetupPage() {
                       </div>
 
                       <div>
-                        <label
-                          htmlFor="dailyTargetSelect"
-                          className="mb-1.5 block text-sm font-semibold text-[#17251D]"
-                        >
+                        <label htmlFor="dailyTargetSelect" className="label-glass">
                           Daily target
                         </label>
                         <select
@@ -636,7 +638,7 @@ export function SetupPage() {
                             );
                             setReactionPopKey((k) => k + 1);
                           }}
-                          className="h-11 w-full rounded-xl border border-[#78947A]/35 bg-white px-3.5 text-sm text-[#17251D] focus:border-[#304B37] focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                          className="select-glass"
                         >
                           <option value={2}>2 sessions / day</option>
                           <option value={4}>4 sessions / day</option>
@@ -647,17 +649,14 @@ export function SetupPage() {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="focusAppSelect"
-                        className="mb-1.5 block text-sm font-semibold text-[#17251D]"
-                      >
+                      <label htmlFor="focusAppSelect" className="label-glass">
                         Distraction to limit
                       </label>
                       <select
                         id="focusAppSelect"
                         value={focusApp}
                         onChange={(e) => setFocusApp(e.target.value)}
-                        className="h-11 w-full rounded-xl border border-[#78947A]/35 bg-white px-3.5 text-sm text-[#17251D] focus:border-[#304B37] focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                        className="select-glass"
                       >
                         {DISTRACTION_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -668,10 +667,7 @@ export function SetupPage() {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="strictnessSelect"
-                        className="mb-1.5 block text-sm font-semibold text-[#17251D]"
-                      >
+                      <label htmlFor="strictnessSelect" className="label-glass">
                         Reminder tone
                       </label>
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -679,7 +675,7 @@ export function SetupPage() {
                           id="strictnessSelect"
                           value={strictness}
                           onChange={(e) => setStrictness(e.target.value as StrictnessMode)}
-                          className="h-11 flex-1 rounded-xl border border-[#78947A]/35 bg-white px-3.5 text-sm text-[#17251D] focus:border-[#304B37] focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                          className="select-glass flex-1"
                         >
                           {STRICTNESS_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -690,8 +686,9 @@ export function SetupPage() {
                         <button
                           type="button"
                           onClick={handlePreviewTone}
-                          className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#304B37]/30 bg-[#E9C9AD]/40 px-4 text-sm font-semibold text-[#17251D] transition-colors hover:bg-[#E9C9AD]/70"
+                          className="btn btn-secondary h-11 shrink-0 px-4"
                         >
+                          <Wand2 className="h-4 w-4" aria-hidden="true" />
                           <span>Preview Tone</span>
                         </button>
                       </div>
@@ -699,32 +696,24 @@ export function SetupPage() {
                       {tonePreview && (
                         <div
                           key={tonePreview.text}
-                          className="panel-expand-enter mt-3 flex items-start gap-2.5 pt-1 text-sm leading-relaxed"
+                          className="panel-expand-enter mt-3 flex items-start gap-2.5 rounded-xl border border-[var(--hairline)] bg-[var(--surface-1)] p-3 text-sm leading-relaxed"
                         >
                           <div className="min-w-0">
-                            <span className="block text-xs font-semibold text-[#304B37]">
+                            <span className="block text-xs font-semibold text-[var(--accent-text-soft)]">
                               {tonePreview.sender}
                             </span>
-                            <p className="mt-0.5 text-sm text-[#17251D]">{tonePreview.text}</p>
+                            <p className="mt-0.5 text-sm text-[var(--text-primary)]">{tonePreview.text}</p>
                           </div>
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 border-t border-[#78947A]/20 pt-6">
-                    <button
-                      type="button"
-                      onClick={() => goToStep(2)}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border border-[#78947A]/35 bg-white/75 px-5 text-sm font-medium text-[#17251D] transition-colors hover:bg-white"
-                    >
+                  <div className="flex items-center justify-between gap-4 border-t border-[var(--hairline)] pt-6">
+                    <button type="button" onClick={() => goToStep(2)} className="btn btn-secondary h-11 px-5">
                       Back
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => goToStep(4)}
-                      className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#304B37] px-6 text-sm font-semibold text-[#F5F0E5] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#17251D]"
-                    >
+                    <button type="button" onClick={() => goToStep(4)} className="btn btn-primary h-11 px-6">
                       <span>Continue</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -742,10 +731,10 @@ export function SetupPage() {
               <div className="relative flex flex-col items-center space-y-5 pt-2 text-center">
                 <div className="relative flex items-center justify-center">
                   <div
-                    className="golden-ambient-aura pointer-events-none absolute -inset-6 rounded-full bg-radial from-[#D7AC70]/35 via-[#D7AC70]/10 to-transparent blur-xl"
+                    className="golden-ambient-aura pointer-events-none absolute -inset-6 rounded-full bg-radial from-[var(--accent)]/35 via-[var(--gold)]/15 to-transparent blur-2xl"
                     aria-hidden="true"
                   />
-                  <div className="character-idle-float relative z-10 h-40 w-40 overflow-hidden rounded-full border-2 border-[#D7AC70]/80 bg-[#1F3227] shadow-[0_0_52px_rgba(215,172,112,0.34)] sm:h-48 sm:w-48">
+                  <div className="character-idle-float relative z-10 h-40 w-40 overflow-hidden rounded-full border-2 border-[var(--accent)]/70 bg-[var(--scrim)] p-1 shadow-[0_0_60px_-10px_rgba(52,211,153,0.6)] sm:h-48 sm:w-48">
                     <img
                       src={companion.portrait3d}
                       alt={`3D ${companion.nama} companion portrait`}
@@ -755,34 +744,35 @@ export function SetupPage() {
                         target.onerror = null;
                         target.src = companion.dashboardPortrait;
                       }}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full rounded-full object-cover"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold tracking-wide text-[#D7AC70]">
+                  <span className="chip chip-mint mx-auto">
+                    <Sparkles className="h-3 w-3" aria-hidden="true" />
                     {resolvedPetName} &middot; {companion.nama}
-                  </p>
-                  <h1 className="font-editorial text-balance text-3xl font-semibold tracking-tight text-[#F5F0E5] sm:text-5xl">
+                  </span>
+                  <h1 className="font-editorial text-balance text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
                     Your Journey Begins
                   </h1>
-                  <p className="mx-auto max-w-md text-sm leading-relaxed text-[#E9C9AD]/90 sm:text-[15px]">
+                  <p className="mx-auto max-w-md text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
                     Everything is ready inside your sanctuary. Step in and start your first focus session.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-5 rounded-2xl border border-[#D7AC70]/30 bg-[#F5F0E5] p-6 text-[#17251D] shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
-                <div className="flex items-center justify-between gap-4 border-b border-[#78947A]/20 pb-4">
+              <div className="glass-strong space-y-5 rounded-[24px] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:p-8">
+                <div className="flex items-center justify-between gap-4 border-b border-[var(--hairline)] pb-4">
                   <div>
-                    <div className="text-xs font-medium text-[#304B37]/80">Account</div>
-                    <div className="mt-0.5 text-sm font-semibold text-[#17251D]">
+                    <div className="text-xs font-medium text-[var(--text-muted)]">Account</div>
+                    <div className="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">
                       <span>{username}</span>
-                      <span className="mx-1 text-[#78947A]" aria-hidden="true">
+                      <span className="mx-1 text-[var(--text-faint)]" aria-hidden="true">
                         &middot;
                       </span>
-                      <span className="font-normal text-[#304B37]">
+                      <span className="font-normal text-[var(--text-muted)]">
                         {email || 'Local browser profile'}
                       </span>
                     </div>
@@ -790,7 +780,7 @@ export function SetupPage() {
                   <button
                     type="button"
                     onClick={() => goToStep(2)}
-                    className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[#304B37] underline-offset-4 hover:text-[#17251D] hover:underline"
+                    className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[var(--accent-text-soft)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline"
                   >
                     Change Companion
                   </button>
@@ -798,63 +788,55 @@ export function SetupPage() {
 
                 <div>
                   <div className="mb-3 flex items-center justify-between gap-4">
-                    <span className="text-xs font-medium text-[#304B37]/80">Focus Configuration</span>
+                    <span className="text-xs font-medium text-[var(--text-muted)]">Focus Configuration</span>
                     <button
                       type="button"
                       onClick={() => goToStep(3)}
-                      className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[#304B37] underline-offset-4 hover:text-[#17251D] hover:underline"
+                      className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[var(--accent-text-soft)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline"
                     >
                       Edit Setup
                     </button>
                   </div>
                   <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
                     <div>
-                      <dt className="text-xs text-[#304B37]/80">Daily limit</dt>
-                      <dd className="mt-0.5 font-semibold text-[#17251D] tabular-nums">
+                      <dt className="text-xs text-[var(--text-muted)]">Daily limit</dt>
+                      <dd className="mt-0.5 font-semibold text-[var(--text-primary)] tabular-nums">
                         {formatLimitLabel(dailyLimitLabel)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-[#304B37]/80">Session</dt>
-                      <dd className="mt-0.5 font-semibold text-[#17251D] tabular-nums">
+                      <dt className="text-xs text-[var(--text-muted)]">Session</dt>
+                      <dd className="mt-0.5 font-semibold text-[var(--text-primary)] tabular-nums">
                         {sessionDurationMin} min
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-[#304B37]/80">Break</dt>
-                      <dd className="mt-0.5 font-semibold text-[#17251D] tabular-nums">
+                      <dt className="text-xs text-[var(--text-muted)]">Break</dt>
+                      <dd className="mt-0.5 font-semibold text-[var(--text-primary)] tabular-nums">
                         {breakDurationMin} min
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-[#304B37]/80">Daily target</dt>
-                      <dd className="mt-0.5 font-semibold text-[#17251D] tabular-nums">
+                      <dt className="text-xs text-[var(--text-muted)]">Daily target</dt>
+                      <dd className="mt-0.5 font-semibold text-[var(--text-primary)] tabular-nums">
                         {dailyTargetSessions} sessions
                       </dd>
                     </div>
                   </dl>
-                  <div className="mt-4 border-t border-[#78947A]/15 pt-3 text-xs text-[#304B37]">
-                    Limiting <strong className="font-semibold text-[#17251D]">{focusAppShort}</strong>
-                    <span className="mx-1.5 text-[#78947A]" aria-hidden="true">
+                  <div className="mt-4 border-t border-[var(--hairline)] pt-3 text-xs text-[var(--text-muted)]">
+                    Limiting <strong className="font-semibold text-[var(--text-primary)]">{focusAppShort}</strong>
+                    <span className="mx-1.5 text-[var(--text-faint)]" aria-hidden="true">
                       &middot;
                     </span>
-                    Tone: <strong className="font-semibold text-[#17251D]">{formatStrictnessFull(strictness)}</strong>
+                    Tone: <strong className="font-semibold text-[var(--text-primary)]">{formatStrictnessFull(strictness)}</strong>
                   </div>
                 </div>
 
-                <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-[#78947A]/20 pt-5 sm:flex-row sm:items-center">
-                  <button
-                    type="button"
-                    onClick={() => goToStep(3)}
-                    className="inline-flex h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border border-[#78947A]/35 bg-white/75 px-5 text-sm font-medium text-[#17251D] transition-colors hover:bg-white"
-                  >
+                <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-[var(--hairline)] pt-5 sm:flex-row sm:items-center">
+                  <button type="button" onClick={() => goToStep(3)} className="btn btn-secondary h-11 px-5">
                     Back
                   </button>
-                  <button
-                    type="submit"
-                    disabled={saving}
-                    className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#D7AC70] px-7 text-sm font-semibold text-[#17251D] shadow-[0_10px_28px_rgba(215,172,112,0.34)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#E9C9AD] disabled:opacity-60"
-                  >
+                  <button type="submit" disabled={saving} className="btn btn-gold h-12 px-7">
                     <span>{saving ? 'Entering sanctuary...' : 'Enter My Dashboard'}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -865,7 +847,7 @@ export function SetupPage() {
         </form>
       </main>
 
-      <footer className="relative z-10 mx-auto w-full max-w-[1140px] px-5 py-5 text-center text-xs text-[#78947A] sm:px-8">
+      <footer className="relative z-10 mx-auto w-full max-w-6xl px-5 py-5 text-center text-xs text-[var(--text-faint)] sm:px-8">
         {FOOTER_NOTES[step]}
       </footer>
 

@@ -1,5 +1,5 @@
 -- =============================================================================
--- Skema Supabase untuk Anti-Doomscrolling Pet
+-- Skema Supabase untuk PawFocus Desktop
 -- Jalankan di Supabase Dashboard > SQL Editor.
 -- Aman dijalankan berulang (idempotent).
 -- =============================================================================

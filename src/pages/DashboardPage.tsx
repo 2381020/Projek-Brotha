@@ -9,12 +9,14 @@ import {
   LayoutGrid,
   Menu,
   Pause,
+  PawPrint,
   Play,
   Settings,
   Star,
   X,
 } from 'lucide-react';
 import { WebPetOverlay, type WebPetHandle } from '../components/WebPetOverlay';
+import { ThemeToggle } from '../components/ThemeToggle';
 import {
   COMPANION_DATA,
   DISTRACTION_OPTIONS,
@@ -182,7 +184,7 @@ export function DashboardPage() {
         sessionMode === 'break' ? 'Break' : 'Focus'
       }`;
     } else {
-      document.title = 'Dashboard - Anti-Doomscrolling Pet';
+      document.title = 'Dashboard - PawFocus Desktop';
     }
   }, [timerState, sisaDetik, profile.petName, sessionMode]);
 
@@ -576,74 +578,67 @@ export function DashboardPage() {
   const timerRatio = durasiAwal > 0 ? Math.max(0, Math.min(1, sisaDetik / durasiAwal)) : 1;
   const ringOffset = FOCUS_RING_CIRCUMFERENCE * (1 - timerRatio);
   const ringColor =
-    timerState === 'PAUSED' ? '#C28538' : sessionMode === 'break' ? '#80A98A' : '#315D46';
+    timerState === 'PAUSED' ? 'var(--gold)' : sessionMode === 'break' ? 'var(--accent-soft)' : 'var(--accent)';
 
   const statusMeta = useMemo(() => {
     if (badgeKey === 'RUNNING') {
       return {
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#80A98A] bg-[#DDEBDD]/65 px-3 py-1 text-xs font-semibold text-[#315D46]',
+        badgeCls: 'chip chip-mint',
         label: 'Focusing',
-        stageCls: 'is-focusing bg-[#DDEBDD]/70',
+        stageCls: 'is-focusing bg-[var(--accent)]/10',
         title: `${profile.petName} (${companion.nama}) is focusing alongside you`,
         subtitle: `Deep focus mode active. Keep ${appShort} out of reach until the ring closes.`,
       };
     }
     if (badgeKey === 'BREAK') {
       return {
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#80A98A]/75 bg-[#DDEBDD]/45 px-3 py-1 text-xs font-semibold text-[#315D46]',
+        badgeCls: 'chip chip-mint',
         label: 'Resting · Break',
-        stageCls: 'is-break bg-[#DDEBDD]/70',
+        stageCls: 'is-break bg-[var(--accent-soft)]/10',
         title: `${profile.petName} is resting with you`,
         subtitle: 'Step away from your screen, hydrate, and let your eyes relax before the next block.',
       };
     }
     if (badgeKey === 'PAUSED') {
       return {
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#F2D6A2] bg-[#FCF9F0] px-3 py-1 text-xs font-semibold text-[#8A5A12]',
+        badgeCls: 'chip chip-gold',
         label: 'Paused',
-        stageCls: 'is-idle bg-[#F7F7F0]',
+        stageCls: 'is-idle bg-[var(--gold)]/10',
         title: `Session paused · ${profile.petName} is waiting`,
         subtitle: 'Take a breath and resume whenever you are ready to continue.',
       };
     }
     if (badgeKey === 'ACHIEVEMENT') {
       return {
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#D4AA63] bg-[#F2D6A2]/50 px-3 py-1 text-xs font-semibold text-[#7A5616]',
+        badgeCls: 'chip chip-gold',
         label: 'Milestone · Goal Reached',
-        stageCls: 'is-achievement bg-[#F2D6A2]/45',
+        stageCls: 'is-achievement bg-[var(--gold)]/15',
         title: `Daily Goal Achieved with ${profile.petName}!`,
         subtitle: 'Every planned block today is complete. Celebrate your screen balance.',
       };
     }
     if (badgeKey === 'COMPLETED') {
       return {
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#80A98A] bg-[#DDEBDD]/75 px-3 py-1 text-xs font-semibold text-[#315D46]',
+        badgeCls: 'chip chip-mint',
         label: 'Completed',
-        stageCls: 'is-completed bg-[#DDEBDD]/70',
+        stageCls: 'is-completed bg-[var(--accent)]/10',
         title: `${profile.petName} is cheering for you!`,
         subtitle: 'Another calm block completed without mindless scrolling.',
       };
     }
     if (badgeKey === 'CANCELLED') {
       return {
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#E9B8A8] bg-[#FDF5F2] px-3 py-1 text-xs font-semibold text-[#7E3124]',
+        badgeCls: 'chip chip-danger',
         label: 'Cancelled',
-        stageCls: 'is-idle bg-[#E9B8A8]/35',
+        stageCls: 'is-idle bg-[var(--danger)]/10',
         title: 'Block ended early',
         subtitle: `${profile.petName} is ready for a fresh start whenever you want to begin again.`,
       };
     }
     return {
-      badgeCls:
-        'inline-flex items-center gap-1.5 rounded-md border border-[#E3E5DC] bg-[#F7F7F0] px-3 py-1 text-xs font-semibold text-[#7C857D]',
+      badgeCls: 'chip',
       label: 'Idle · Ready',
-      stageCls: 'is-idle bg-[#F7F7F0]',
+      stageCls: 'is-idle bg-[var(--surface-2)]',
       title: `${profile.petName} (${companion.nama}) is with you`,
       subtitle: 'One calm block at a time. Your companion stays alongside you while you focus.',
     };
@@ -653,35 +648,31 @@ export function DashboardPage() {
     if (timerState === 'RUNNING' && sessionMode === 'focus') {
       return {
         headline: `Deep focus in progress, ${profile.username}`,
-        frameCls: 'is-focusing bg-[#DDEBDD]',
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#315D46]/40 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#315D46]',
+        frameCls: 'is-focusing bg-[var(--accent)]/10',
+        badgeCls: 'chip chip-mint',
         badgeLabel: 'Focusing Now',
       };
     }
     if (timerState === 'RUNNING' && sessionMode === 'break') {
       return {
         headline: `Resting mindfully, ${profile.username}`,
-        frameCls: 'is-break bg-[#DDEBDD]/70',
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#80A98A]/60 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#315D46]',
+        frameCls: 'is-break bg-[var(--accent-soft)]/10',
+        badgeCls: 'chip chip-mint',
         badgeLabel: 'Resting · Break',
       };
     }
     if (goalReachedToday) {
       return {
         headline: `Daily focus goal reached, ${profile.username}!`,
-        frameCls: 'is-achievement bg-[#F2D6A2]/45',
-        badgeCls:
-          'inline-flex items-center gap-1.5 rounded-md border border-[#D4AA63] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#7A5616]',
+        frameCls: 'is-achievement bg-[var(--gold)]/15',
+        badgeCls: 'chip chip-gold',
         badgeLabel: 'Goal Achieved',
       };
     }
     return {
       headline: `Ready to focus today, ${profile.username}?`,
-      frameCls: 'is-idle bg-[#DDEBDD]/70',
-      badgeCls:
-        'inline-flex items-center gap-1.5 rounded-md border border-[#80A98A]/50 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#315D46]',
+      frameCls: 'is-idle bg-[var(--accent)]/10',
+      badgeCls: 'chip chip-mint',
       badgeLabel: 'Idle · Ready',
     };
   }, [timerState, sessionMode, goalReachedToday, profile.username]);
@@ -725,7 +716,7 @@ export function DashboardPage() {
     return `${Math.round((ok / historyLog.length) * 100)}%`;
   }, [historyLog]);
 
-  const renderPetPortrait = (imgClass = 'h-full w-full rounded-lg object-contain mix-blend-multiply') => (
+  const renderPetPortrait = (imgClass = 'h-full w-full rounded-xl object-contain') => (
     <img
       src={companion.dashboardPortrait}
       alt={`${companion.nama} companion`}
@@ -752,39 +743,42 @@ export function DashboardPage() {
   const isSessionCustom = !['25', '30', '45', '60'].includes(draftSessionDuration);
 
   return (
-    <div className="page-focus min-h-screen bg-[#F7F7F0] text-[#202820]">
-      <div className="flex min-h-screen">
+    <div className="app-shell text-[var(--text-primary)]">
+      <div className="app-orb app-orb--mint -top-40 left-[8%] h-[420px] w-[420px]" aria-hidden="true" />
+      <div className="app-orb app-orb--gold top-10 right-[6%] h-[360px] w-[360px]" aria-hidden="true" />
+
+      <div className="relative z-10 flex min-h-screen">
         <div
           onClick={() => setSidebarOpen(false)}
-          className={`fixed inset-0 z-40 bg-[#202820]/35 transition-opacity duration-200 lg:hidden ${
+          className={`fixed inset-0 z-40 bg-[var(--scrim)] backdrop-blur-sm transition-opacity duration-200 lg:hidden ${
             sidebarOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
           }`}
           aria-hidden="true"
         />
 
         <aside
-          className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col border-r border-[#E3E5DC] bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-[var(--hairline)] bg-[var(--bg)]/85 backdrop-blur-2xl transition-transform duration-200 lg:static lg:translate-x-0 ${
             sidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
           aria-label="Primary Sidebar"
         >
-          <div className="flex h-16 items-center justify-between border-b border-[#E3E5DC] px-5">
+          <div className="flex h-16 items-center justify-between border-b border-[var(--hairline)] px-5">
             <button
               type="button"
               onClick={() => switchView('dashboard')}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg text-[#202820] focus-visible:outline-2 focus-visible:outline-[#315D46]"
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-text)]"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#315D46] text-white shadow-2xs">
-                <Clock className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--accent-strong)] text-[var(--on-accent)] shadow-[0_6px_18px_-6px_rgba(52,211,153,0.8)]">
+                <PawPrint className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-[#202820]">
-                Anti-Doomscroll
+              <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+                PawFocus
               </span>
             </button>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#7C857D] hover:bg-[#F7F7F0] hover:text-[#202820] lg:hidden"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-4)] hover:text-[var(--text-primary)] lg:hidden"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -800,39 +794,39 @@ export function DashboardPage() {
                   key={item.id}
                   type="button"
                   onClick={() => switchView(item.id)}
-                  className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm transition-colors ${
+                  className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-all ${
                     active
-                      ? 'bg-[#DDEBDD]/70 font-semibold text-[#315D46]'
-                      : 'font-medium text-[#7C857D] hover:bg-[#F7F7F0] hover:text-[#202820]'
+                      ? 'border border-[var(--accent)]/40 bg-[var(--accent)]/12 font-semibold text-[var(--accent-text-bright)] shadow-[0_0_20px_-8px_rgba(52,211,153,0.7)]'
+                      : 'border border-transparent font-medium text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                   <span className="whitespace-nowrap">{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="space-y-2.5 border-t border-[#E3E5DC] p-4">
+          <div className="space-y-2.5 border-t border-[var(--hairline)] p-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DDEBDD]/65 p-1">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-2)] p-1">
                 {renderPetPortrait()}
               </div>
               <div className="min-w-0">
-                <div className="truncate text-sm font-semibold text-[#202820]">{profile.username}</div>
-                <div className="truncate text-xs text-[#7C857D]">
+                <div className="truncate text-sm font-semibold text-[var(--text-primary)]">{profile.username}</div>
+                <div className="truncate text-xs text-[var(--text-muted)]">
                   {profile.petName} &middot; {companion.nama}
                 </div>
               </div>
             </div>
             <div className="flex items-center justify-between gap-2 pt-1 text-xs">
-              <Link to="/setup" className="font-medium text-[#315D46] underline-offset-4 hover:underline">
+              <Link to="/setup" className="font-medium text-[var(--accent-text-soft)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline">
                 Setup
               </Link>
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="cursor-pointer font-medium text-[#7C857D] transition-colors hover:text-[#7E3124]"
+                className="cursor-pointer font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--danger-text)]"
               >
                 Sign Out
               </button>
@@ -841,38 +835,37 @@ export function DashboardPage() {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-[#E3E5DC] bg-white/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
+          <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-[var(--hairline)] bg-[var(--bg)]/70 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#E3E5DC] text-[#202820] hover:bg-[#F7F7F0] lg:hidden"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[var(--hairline)] text-[var(--text-primary)] hover:bg-[var(--surface-4)] lg:hidden"
                 aria-label="Open navigation"
               >
                 <Menu className="h-4 w-4" />
               </button>
               <div className="min-w-0">
-                <div className="truncate text-sm font-semibold text-[#202820]">
+                <div className="truncate text-sm font-semibold text-[var(--text-primary)]">
                   {getGreeting()}, {profile.username}
                 </div>
-                <div className="hidden truncate text-xs text-[#7C857D] sm:block">
+                <div className="hidden truncate text-xs text-[var(--text-muted)] sm:block">
                   Companion: {profile.petName} &middot; {companion.nama}
                 </div>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleQuickStartFromDash}
-              className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#315D46] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#254735] sm:text-sm"
-            >
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Start Focus</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <button type="button" onClick={handleQuickStartFromDash} className="btn btn-primary h-9 px-3.5 text-xs sm:text-sm">
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Start Focus</span>
+              </button>
+            </div>
           </header>
 
           <div
-            className="flex items-center gap-1 overflow-x-auto border-b border-[#E3E5DC] bg-white px-4 py-2 lg:hidden"
+            className="no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-[var(--hairline)] bg-[var(--bg)]/50 px-4 py-2 backdrop-blur-xl lg:hidden"
             role="navigation"
             aria-label="Mobile Navigation"
           >
@@ -883,8 +876,10 @@ export function DashboardPage() {
                   key={item.id}
                   type="button"
                   onClick={() => switchView(item.id)}
-                  className={`shrink-0 cursor-pointer whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs ${
-                    active ? 'bg-[#DDEBDD]/70 font-semibold text-[#315D46]' : 'font-medium text-[#7C857D]'
+                  className={`shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
+                    active
+                      ? 'bg-[var(--accent)]/15 font-semibold text-[var(--accent-text-bright)]'
+                      : 'font-medium text-[var(--text-muted)]'
                   }`}
                 >
                   {item.mobileLabel}
@@ -896,28 +891,24 @@ export function DashboardPage() {
           <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             {activeView === 'dashboard' && (
               <section key="view-dashboard" className="view-panel-enter space-y-6">
-                <div className="rounded-xl border border-[#E3E5DC] bg-white p-6 sm:p-7">
+                <div className="glass rounded-[24px] p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-7">
                   <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
                     <div className="max-w-lg">
-                      <h1 className="text-balance text-2xl font-semibold tracking-tight text-[#202820]">
+                      <h1 className="text-balance text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
                         {dashCompanion.headline}
                       </h1>
-                      <p className="mt-1.5 text-sm text-[#7C857D]">
+                      <p className="mt-1.5 text-sm text-[var(--text-muted)]">
                         Step away from endless scrolling and spend one calm block on what matters.
                       </p>
                       <div className="mt-5 flex flex-wrap items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={handleQuickStartFromDash}
-                          className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#315D46] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#254735]"
-                        >
+                        <button type="button" onClick={handleQuickStartFromDash} className="btn btn-primary h-10 px-5">
                           <Play className="h-4 w-4" aria-hidden="true" />
                           <span>Start Focus Session</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => switchView('pet')}
-                          className="inline-flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg px-3 text-sm font-medium text-[#315D46] transition-colors hover:bg-[#DDEBDD]/45"
+                          className="btn btn-secondary h-10 px-4"
                         >
                           Check in with companion
                         </button>
@@ -926,7 +917,7 @@ export function DashboardPage() {
 
                     <div className="flex items-center gap-4">
                       <div
-                        className={`companion-stage flex h-24 w-24 shrink-0 items-center justify-center rounded-xl p-2 ${dashCompanion.frameCls}`}
+                        className={`companion-stage flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-[var(--hairline)] p-2 ${dashCompanion.frameCls}`}
                       >
                         <div className="flex h-full w-full items-center justify-center">
                           {renderPetPortrait()}
@@ -943,35 +934,35 @@ export function DashboardPage() {
                           )}
                           <span>{dashCompanion.badgeLabel}</span>
                         </span>
-                        <div className="mt-1 text-base font-semibold text-[#202820]">{profile.petName}</div>
-                        <div className="text-xs text-[#7C857D]">
+                        <div className="mt-1 text-base font-semibold text-[var(--text-primary)]">{profile.petName}</div>
+                        <div className="text-xs text-[var(--text-muted)]">
                           {companion.nama} &middot; {formatStrictnessShort(profile.strictness)}
                         </div>
-                        <p className="mt-1 text-xs text-[#7C857D]">{dashNote}</p>
+                        <p className="mt-1 text-xs text-[var(--text-muted)]">{dashNote}</p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#E3E5DC] pt-5 md:flex-row md:items-center">
+                  <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[var(--hairline)] pt-5 md:flex-row md:items-center">
                     <div className="flex items-center gap-3">
                       <img
                         src="/img/Seed.png"
                         alt="Focus seed"
                         referrerPolicy="no-referrer"
-                        className="h-8 w-8 shrink-0 object-contain"
+                        className="h-8 w-8 shrink-0 rounded-lg bg-[var(--surface-2)] object-contain p-0.5"
                       />
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold text-[#202820]">Today's Focus Journey</span>
+                          <span className="text-sm font-semibold text-[var(--text-primary)]">Today&apos;s Focus Journey</span>
                           <span
                             className={`text-xs font-semibold tabular-nums ${
-                              todayCompleted >= targetBlocks ? 'text-[#7A5616]' : 'text-[#315D46]'
+                              todayCompleted >= targetBlocks ? 'text-[var(--gold-text)]' : 'text-[var(--accent-text-bright)]'
                             }`}
                           >
                             {journeyPct}%
                           </span>
                         </div>
-                        <div className="text-xs text-[#7C857D]">
+                        <div className="text-xs text-[var(--text-muted)]">
                           {todayCompleted} of {targetBlocks} daily focus block{targetBlocks === 1 ? '' : 's'}{' '}
                           completed
                         </div>
@@ -987,21 +978,21 @@ export function DashboardPage() {
                           <div key={i} className="flex items-center gap-2">
                             {done ? (
                               <span
-                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#315D46] text-white shadow-2xs"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-strong)] text-[var(--on-accent)] shadow-[0_4px_14px_-4px_rgba(52,211,153,0.8)]"
                                 title={`Block ${i + 1} completed`}
                               >
-                                <Check className="h-3.5 w-3.5" strokeWidth={2.4} />
+                                <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
                               </span>
                             ) : isNext ? (
                               <span
-                                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#315D46] bg-[#DDEBDD] text-xs font-semibold text-[#315D46] tabular-nums"
+                                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--accent)] bg-[var(--accent)]/12 text-xs font-semibold text-[var(--accent-text-bright)] tabular-nums"
                                 title={`Next block: ${i + 1}`}
                               >
                                 {i + 1}
                               </span>
                             ) : (
                               <span
-                                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E3E5DC] bg-[#F7F7F0] text-xs font-medium text-[#7C857D] tabular-nums"
+                                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] text-xs font-medium text-[var(--text-muted)] tabular-nums"
                                 title={`Block ${i + 1}`}
                               >
                                 {i + 1}
@@ -1010,7 +1001,7 @@ export function DashboardPage() {
                             {i < targetBlocks - 1 && (
                               <span
                                 className={`h-0.5 w-4 rounded-full sm:w-6 ${
-                                  connectorDone ? 'bg-[#315D46]' : 'bg-[#E3E5DC]'
+                                  connectorDone ? 'bg-[var(--accent)]' : 'bg-[var(--surface-4)]'
                                 }`}
                                 aria-hidden="true"
                               />
@@ -1022,54 +1013,54 @@ export function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 divide-y divide-[#E3E5DC] rounded-xl border border-[#E3E5DC] bg-white lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs font-medium text-[#7C857D]">Total Focus Time</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs font-medium text-[var(--text-muted)]">Total Focus Time</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {stats.minutes} min
                     </div>
-                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#F7F7F0]">
+                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
                       <div
-                        className="h-full rounded-full bg-[#315D46] transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--accent-strong)] to-[var(--accent)] transition-all duration-300"
                         style={{ width: `${focusTimePct}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs font-medium text-[#7C857D]">Completed Sessions</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs font-medium text-[var(--text-muted)]">Completed Sessions</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {stats.sessions}
                     </div>
-                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#F7F7F0]">
+                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
                       <div
-                        className="h-full rounded-full bg-[#80A98A] transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-soft)] transition-all duration-300"
                         style={{ width: `${sessionsPct}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs font-medium text-[#7C857D]">Daily Target</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs font-medium text-[var(--text-muted)]">Daily Target</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {todayCompleted} / {profile.dailyTargetSessions}
                     </div>
-                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#F7F7F0]">
+                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
                       <div
-                        className="h-full rounded-full bg-[#315D46] transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-soft)] transition-all duration-300"
                         style={{ width: `${journeyPct}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs font-medium text-[#7C857D]">Urges Resisted</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs font-medium text-[var(--text-muted)]">Urges Resisted</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {stats.urges}
                     </div>
-                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#F7F7F0]">
+                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
                       <div
-                        className="h-full rounded-full bg-[#80A98A] transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-soft)] transition-all duration-300"
                         style={{ width: `${urgesPct}%` }}
                       />
                     </div>
@@ -1077,27 +1068,27 @@ export function DashboardPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  <div className="rounded-xl border border-[#E3E5DC] bg-white p-5 sm:p-6 lg:col-span-7">
-                    <div className="flex items-center justify-between border-b border-[#E3E5DC] pb-3.5">
-                      <h2 className="text-base font-semibold text-[#202820]">Recent Sessions</h2>
+                  <div className="glass rounded-2xl p-5 sm:p-6 lg:col-span-7">
+                    <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3.5">
+                      <h2 className="text-base font-semibold text-[var(--text-primary)]">Recent Sessions</h2>
                       <button
                         type="button"
                         onClick={() => switchView('history')}
-                        className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[#315D46] underline-offset-4 hover:underline"
+                        className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[var(--accent-text-soft)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline"
                       >
                         View all
                       </button>
                     </div>
                     <div className="mt-4">
                       {!historyLog.length ? (
-                        <div className="flex flex-col items-center rounded-xl bg-[#F7F7F0]/75 px-5 py-7 text-center">
-                          <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#DDEBDD]/65 p-1.5">
+                        <div className="flex flex-col items-center rounded-2xl border border-[var(--hairline)] bg-[var(--surface-1)] px-5 py-7 text-center">
+                          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-2)] p-1.5">
                             {renderPetPortrait()}
                           </div>
-                          <p className="mt-3 text-sm font-medium text-[#202820]">
+                          <p className="mt-3 text-sm font-medium text-[var(--text-primary)]">
                             No focus sessions recorded yet
                           </p>
-                          <p className="mt-1 max-w-xs text-xs text-[#7C857D]">
+                          <p className="mt-1 max-w-xs text-xs text-[var(--text-muted)]">
                             Complete your first block with {profile.petName} to start your activity timeline.
                           </p>
                           <button
@@ -1107,13 +1098,13 @@ export function DashboardPage() {
                               switchView('focus');
                               startFocusSession();
                             }}
-                            className="mt-4 inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-[#315D46] px-4 text-xs font-semibold text-white hover:bg-[#254735]"
+                            className="btn btn-primary mt-4 h-9 px-4 text-xs"
                           >
                             Start your first session
                           </button>
                         </div>
                       ) : (
-                        <ol className="relative space-y-4 before:absolute before:top-2 before:bottom-2 before:left-[9px] before:w-px before:bg-[#E3E5DC]">
+                        <ol className="relative space-y-4 before:absolute before:top-2 before:bottom-2 before:left-[9px] before:w-px before:bg-[var(--surface-4)]">
                           {historyLog.slice(0, 4).map((item) => {
                             const dt = new Date(item.timestamp);
                             const timeStr = Number.isNaN(dt.getTime())
@@ -1133,22 +1124,22 @@ export function DashboardPage() {
                                 <span
                                   className={`absolute top-1.5 left-[5px] h-2.5 w-2.5 rounded-full ${
                                     isOk
-                                      ? 'bg-[#315D46] ring-4 ring-[#DDEBDD]/60'
-                                      : 'bg-[#C95B48] ring-4 ring-[#E9B8A8]/45'
+                                      ? 'bg-[var(--accent)] ring-4 ring-[var(--accent)]/20'
+                                      : 'bg-[var(--danger)] ring-4 ring-[var(--danger)]/20'
                                   }`}
                                   aria-hidden="true"
                                 />
                                 <div className="min-w-0">
-                                  <div className="truncate font-medium text-[#202820]">{item.targetApp}</div>
-                                  <div className="text-xs text-[#7C857D]">{timeStr}</div>
+                                  <div className="truncate font-medium text-[var(--text-primary)]">{item.targetApp}</div>
+                                  <div className="text-xs text-[var(--text-muted)]">{timeStr}</div>
                                 </div>
                                 <div className="flex shrink-0 items-center gap-3">
-                                  <span className="text-xs font-medium text-[#202820] tabular-nums">
+                                  <span className="text-xs font-medium text-[var(--text-primary)] tabular-nums">
                                     {item.durationMin} min
                                   </span>
                                   <span
                                     className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                                      isOk ? 'text-[#315D46]' : 'text-[#C95B48]'
+                                      isOk ? 'text-[var(--accent-text-bright)]' : 'text-[var(--danger-text)]'
                                     }`}
                                   >
                                     {isOk ? (
@@ -1167,38 +1158,38 @@ export function DashboardPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-[#E3E5DC] bg-white p-5 sm:p-6 lg:col-span-5">
-                    <div className="flex items-center justify-between border-b border-[#E3E5DC] pb-3.5">
-                      <h2 className="text-base font-semibold text-[#202820]">Current Focus Plan</h2>
+                  <div className="glass rounded-2xl p-5 sm:p-6 lg:col-span-5">
+                    <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3.5">
+                      <h2 className="text-base font-semibold text-[var(--text-primary)]">Current Focus Plan</h2>
                       <button
                         type="button"
                         onClick={() => switchView('settings')}
-                        className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[#315D46] underline-offset-4 hover:underline"
+                        className="cursor-pointer whitespace-nowrap text-xs font-semibold text-[var(--accent-text-soft)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline"
                       >
                         Edit Plan
                       </button>
                     </div>
 
-                    <dl className="mt-2 divide-y divide-[#E3E5DC] text-sm">
+                    <dl className="mt-2 divide-y divide-[var(--hairline)] text-sm">
                       <div className="flex items-center justify-between gap-4 py-3">
-                        <dt className="text-[#7C857D]">Daily limit</dt>
-                        <dd className="font-semibold text-[#202820] tabular-nums">
+                        <dt className="text-[var(--text-muted)]">Daily limit</dt>
+                        <dd className="font-semibold text-[var(--text-primary)] tabular-nums">
                           {formatLimitLabel(profile.dailyLimit)}
                         </dd>
                       </div>
                       <div className="flex items-center justify-between gap-4 py-3">
-                        <dt className="text-[#7C857D]">Focus / Break</dt>
-                        <dd className="font-semibold text-[#202820] tabular-nums">
+                        <dt className="text-[var(--text-muted)]">Focus / Break</dt>
+                        <dd className="font-semibold text-[var(--text-primary)] tabular-nums">
                           {profile.sessionDurationMin} min / {profile.breakDurationMin} min
                         </dd>
                       </div>
                       <div className="flex items-center justify-between gap-4 py-3">
-                        <dt className="text-[#7C857D]">Limiting</dt>
-                        <dd className="max-w-[200px] truncate font-medium text-[#202820]">{appShort}</dd>
+                        <dt className="text-[var(--text-muted)]">Limiting</dt>
+                        <dd className="max-w-[200px] truncate font-medium text-[var(--text-primary)]">{appShort}</dd>
                       </div>
                       <div className="flex items-center justify-between gap-4 py-3">
-                        <dt className="text-[#7C857D]">Reminder tone</dt>
-                        <dd className="font-medium text-[#315D46]">
+                        <dt className="text-[var(--text-muted)]">Reminder tone</dt>
+                        <dd className="font-medium text-[var(--accent-text-soft)]">
                           {formatStrictnessShort(profile.strictness)}
                         </dd>
                       </div>
@@ -1210,7 +1201,7 @@ export function DashboardPage() {
 
             {activeView === 'focus' && (
               <section key="view-focus" className="view-panel-enter mx-auto max-w-[580px]">
-                <div className="focus-card rounded-xl border border-[#E3E5DC] bg-white p-6 text-center sm:p-8">
+                <div className="glass rounded-[24px] p-6 text-center shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:p-8">
                   <div className="mb-5 flex items-center justify-center">
                     <span className={statusMeta.badgeCls}>
                       {badgeKey === 'RUNNING' ? (
@@ -1240,14 +1231,14 @@ export function DashboardPage() {
                           viewBox="0 0 220 220"
                           aria-hidden="true"
                         >
-                          <circle cx="110" cy="110" r="98" fill="none" stroke="#E3E5DC" strokeWidth="7" />
+                          <circle cx="110" cy="110" r="98" fill="none" style={{ stroke: 'var(--hairline)' }} strokeWidth="7" />
                           <circle
                             className="focus-ring-progress"
                             cx="110"
                             cy="110"
                             r="98"
                             fill="none"
-                            stroke={ringColor}
+                            style={{ stroke: ringColor }}
                             strokeWidth="7"
                             strokeLinecap="round"
                             strokeDasharray={FOCUS_RING_CIRCUMFERENCE}
@@ -1256,24 +1247,24 @@ export function DashboardPage() {
                         </svg>
                         <div className="relative z-10 flex flex-col items-center">
                           <div
-                            className={`companion-stage mb-2 flex h-22 w-22 items-center justify-center rounded-full p-2 ${statusMeta.stageCls}`}
+                            className={`companion-stage mb-2 flex h-22 w-22 items-center justify-center rounded-full border border-[var(--hairline)] p-2 ${statusMeta.stageCls}`}
                           >
                             {renderPetPortrait()}
                           </div>
-                          <div className="timer-display text-5xl font-semibold tracking-tight text-[#202820] tabular-nums">
+                          <div className="timer-display text-5xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums">
                             {formatTimer(sisaDetik)}
                           </div>
                         </div>
                       </div>
 
-                      <h1 className="companion-title mt-4 text-lg font-semibold tracking-tight text-[#202820]">
+                      <h1 className="companion-title mt-4 text-lg font-semibold tracking-tight text-[var(--text-primary)]">
                         {statusMeta.title}
                       </h1>
-                      <p className="companion-subtitle mx-auto mt-1 max-w-md text-sm text-[#7C857D]">
+                      <p className="companion-subtitle mx-auto mt-1 max-w-md text-sm text-[var(--text-muted)]">
                         {statusMeta.subtitle}
                       </p>
 
-                      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-[#7C857D]">
+                      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-[var(--text-muted)]">
                         <span>User: {profile.username}</span>
                         <span aria-hidden="true">&middot;</span>
                         <span>Target: {appShort}</span>
@@ -1285,7 +1276,7 @@ export function DashboardPage() {
                         <button
                           type="button"
                           onClick={timerState === 'RUNNING' ? pauseFocusSession : startFocusSession}
-                          className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#315D46] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#254735]"
+                          className="btn btn-primary h-10 px-5"
                         >
                           {timerState === 'RUNNING'
                             ? 'Pause'
@@ -1295,32 +1286,20 @@ export function DashboardPage() {
                                 ? 'Restart Session'
                                 : 'Start Session'}
                         </button>
-                        <button
-                          type="button"
-                          onClick={handleUrgeShield}
-                          className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#80A98A] bg-[#DDEBDD]/45 px-4 text-sm font-semibold text-[#315D46] transition-colors hover:bg-[#DDEBDD]/80"
-                        >
+                        <button type="button" onClick={handleUrgeShield} className="btn btn-secondary h-10 px-4">
                           <span>Resist Scroll Urge</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => resetTimerToReady()}
-                          className="inline-flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#E3E5DC] bg-white px-4 text-sm font-medium text-[#7C857D] transition-colors hover:bg-[#F7F7F0] hover:text-[#202820]"
-                        >
+                        <button type="button" onClick={() => resetTimerToReady()} className="btn btn-ghost h-10 px-4">
                           Reset
                         </button>
                         {(timerState === 'RUNNING' || timerState === 'PAUSED') && (
-                          <button
-                            type="button"
-                            onClick={handleCancelSession}
-                            className="inline-flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#E9B8A8] bg-[#FDF5F2] px-4 text-sm font-medium text-[#7E3124] transition-colors hover:bg-[#E9B8A8]/35"
-                          >
+                          <button type="button" onClick={handleCancelSession} className="btn btn-danger h-10 px-4">
                             Cancel Session
                           </button>
                         )}
                       </div>
 
-                      <div className="mt-5 flex items-center justify-center border-t border-[#E3E5DC] pt-3.5">
+                      <div className="mt-5 flex items-center justify-center border-t border-[var(--hairline)] pt-3.5">
                         <button
                           type="button"
                           onClick={() => {
@@ -1330,7 +1309,7 @@ export function DashboardPage() {
                             }
                             window.setTimeout(() => webPetRef.current?.summon(), 20);
                           }}
-                          className="cursor-pointer whitespace-nowrap text-xs font-medium text-[#315D46] underline-offset-4 hover:underline"
+                          className="cursor-pointer whitespace-nowrap text-xs font-medium text-[var(--accent-text-soft)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline"
                         >
                           Summon {profile.petName} on Screen
                         </button>
@@ -1340,17 +1319,17 @@ export function DashboardPage() {
                     summaryData && (
                       <div
                         key="focus-summary-card"
-                        className={`alert-box panel-expand-enter mt-2 divide-y rounded-xl border p-6 text-left ${
+                        className={`alert-box panel-expand-enter mt-2 divide-y divide-[var(--hairline)] rounded-2xl border p-6 text-left ${
                           summaryData.goalReached
-                            ? 'divide-[#D4AA63]/45 border-[#D4AA63] bg-[#F2D6A2]/30'
-                            : 'divide-[#80A98A]/35 border-[#80A98A]/65 bg-[#DDEBDD]/40'
+                            ? 'border-[var(--gold)]/45 bg-[var(--gold)]/10'
+                            : 'border-[var(--accent)]/40 bg-[var(--accent)]/8'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-4 pb-4">
                           <div>
                             <span
                               className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
-                                summaryData.goalReached ? 'text-[#7A5616]' : 'text-[#315D46]'
+                                summaryData.goalReached ? 'text-[var(--gold-text)]' : 'text-[var(--accent-text-bright)]'
                               }`}
                             >
                               {summaryData.goalReached ? (
@@ -1370,14 +1349,14 @@ export function DashboardPage() {
                                 </>
                               )}
                             </span>
-                            <h3 className="mt-1.5 text-xl font-semibold text-[#202820]">
+                            <h3 className="mt-1.5 text-xl font-semibold text-[var(--text-primary)]">
                               {summaryData.mode === 'break'
                                 ? 'Refreshed and ready!'
                                 : summaryData.goalReached
                                   ? 'Daily Focus Goal Reached!'
                                   : 'Great work!'}
                             </h3>
-                            <p className="mt-1 text-sm text-[#7C857D]">
+                            <p className="mt-1 text-sm text-[var(--text-muted)]">
                               {summaryData.mode === 'break'
                                 ? `Your ${summaryData.durationMin}-minute rest is complete. Step into your next focus block calmly.`
                                 : summaryData.goalReached
@@ -1386,8 +1365,8 @@ export function DashboardPage() {
                             </p>
                           </div>
                           <div
-                            className={`companion-stage hidden h-16 w-16 shrink-0 items-center justify-center rounded-xl p-1.5 sm:flex ${
-                              summaryData.goalReached ? 'is-achievement bg-white/90' : 'is-completed bg-white/85'
+                            className={`companion-stage hidden h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[var(--hairline)] p-1.5 sm:flex ${
+                              summaryData.goalReached ? 'is-achievement bg-[var(--gold)]/15' : 'is-completed bg-[var(--accent)]/12'
                             }`}
                           >
                             {renderPetPortrait()}
@@ -1396,54 +1375,42 @@ export function DashboardPage() {
 
                         <dl className="grid grid-cols-3 gap-4 py-4 text-sm">
                           <div>
-                            <dt className="text-xs text-[#7C857D]">Focus duration</dt>
-                            <dd className="mt-0.5 font-semibold text-[#202820] tabular-nums">
+                            <dt className="text-xs text-[var(--text-muted)]">Focus duration</dt>
+                            <dd className="mt-0.5 font-semibold text-[var(--text-primary)] tabular-nums">
                               {summaryData.mode === 'break'
                                 ? `${summaryData.durationMin} min break`
                                 : `${summaryData.durationMin} min`}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-xs text-[#7C857D]">Status</dt>
-                            <dd className="mt-0.5 font-semibold text-[#315D46]">{summaryData.status}</dd>
+                            <dt className="text-xs text-[var(--text-muted)]">Status</dt>
+                            <dd className="mt-0.5 font-semibold text-[var(--accent-text-bright)]">{summaryData.status}</dd>
                           </div>
                           <div>
-                            <dt className="text-xs text-[#7C857D]">Urges resisted</dt>
-                            <dd className="mt-0.5 font-semibold text-[#202820] tabular-nums">
+                            <dt className="text-xs text-[var(--text-muted)]">Urges resisted</dt>
+                            <dd className="mt-0.5 font-semibold text-[var(--text-primary)] tabular-nums">
                               {summaryData.urges}
                             </dd>
                           </div>
                         </dl>
 
-                        <div className="py-4 text-sm text-[#202820]">
-                          <span className="block text-xs font-semibold text-[#315D46]">
+                        <div className="py-4 text-sm text-[var(--text-primary)]">
+                          <span className="block text-xs font-semibold text-[var(--accent-text-soft)]">
                             {profile.petName} ({companion.nama})
                           </span>
-                          <p className="mt-1 text-sm text-[#202820]">{summaryData.message}</p>
+                          <p className="mt-1 text-sm text-[var(--text-secondary)]">{summaryData.message}</p>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2.5 pt-4">
-                          <button
-                            type="button"
-                            onClick={handleStartBreak}
-                            className="inline-flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg bg-[#315D46] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#254735]"
-                          >
+                          <button type="button" onClick={handleStartBreak} className="btn btn-primary h-10 px-4">
                             {summaryData.mode === 'break'
                               ? `Take Another ${profile.breakDurationMin}-Min Break`
                               : `Start ${profile.breakDurationMin}-Min Break`}
                           </button>
-                          <button
-                            type="button"
-                            onClick={handleStartAnother}
-                            className="inline-flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#80A98A] bg-white px-4 text-sm font-semibold text-[#315D46] transition-colors hover:bg-[#F7F7F0]"
-                          >
+                          <button type="button" onClick={handleStartAnother} className="btn btn-secondary h-10 px-4">
                             {summaryData.mode === 'break' ? 'Start Next Focus Session' : 'New Focus Session'}
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => switchView('dashboard')}
-                            className="inline-flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg px-3 text-sm font-medium text-[#7C857D] hover:text-[#202820]"
-                          >
+                          <button type="button" onClick={() => switchView('dashboard')} className="btn btn-ghost h-10 px-3">
                             Back to Dashboard
                           </button>
                         </div>
@@ -1458,8 +1425,8 @@ export function DashboardPage() {
               <section key="view-pet" className="view-panel-enter space-y-6">
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-[#202820]">Pet Companion</h1>
-                    <p className="text-sm text-[#7C857D]">
+                    <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">Pet Companion</h1>
+                    <p className="text-sm text-[var(--text-muted)]">
                       Interact, share a focus treat, or chat with your virtual companion.
                     </p>
                   </div>
@@ -1472,7 +1439,7 @@ export function DashboardPage() {
                       }
                       window.setTimeout(() => webPetRef.current?.summon(), 20);
                     }}
-                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 self-start whitespace-nowrap rounded-lg bg-[#315D46] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#254735]"
+                    className="btn btn-primary h-10 px-4 self-start"
                   >
                     Summon on Screen
                   </button>
@@ -1480,18 +1447,18 @@ export function DashboardPage() {
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                   <div className="space-y-6 lg:col-span-6">
-                    <div className="rounded-xl border border-[#E3E5DC] bg-white p-6">
+                    <div className="glass rounded-2xl p-6">
                       <div className="flex items-center gap-5">
-                        <div className="companion-stage is-idle flex h-28 w-28 shrink-0 items-center justify-center rounded-xl bg-[#DDEBDD]/60 p-3">
+                        <div className="companion-stage is-idle flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-[var(--hairline)] bg-[var(--accent)]/10 p-3">
                           {renderPetPortrait()}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <span className="text-xs font-semibold text-[#315D46]">{companion.nama}</span>
-                          <h2 className="mt-0.5 truncate text-xl font-semibold text-[#202820]">
+                          <span className="text-xs font-semibold text-[var(--accent-text-soft)]">{companion.nama}</span>
+                          <h2 className="mt-0.5 truncate text-xl font-semibold text-[var(--text-primary)]">
                             {profile.petName}
                           </h2>
-                          <p className="mt-1 text-xs leading-relaxed text-[#7C857D]">{companion.bio}</p>
-                          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#7C857D] tabular-nums">
+                          <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{companion.bio}</p>
+                          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--text-muted)] tabular-nums">
                             <span>
                               {stats.sessions} session{stats.sessions === 1 ? '' : 's'} together
                             </span>
@@ -1501,11 +1468,7 @@ export function DashboardPage() {
                             </span>
                           </div>
                           <div className="mt-3 flex flex-wrap items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={handleCheckIn}
-                              className="inline-flex h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#80A98A]/65 bg-[#DDEBDD]/45 px-3 text-xs font-semibold text-[#315D46] hover:bg-[#DDEBDD]/80"
-                            >
+                            <button type="button" onClick={handleCheckIn} className="btn btn-secondary h-9 px-3 text-xs">
                               Check In
                             </button>
                             <button
@@ -1515,9 +1478,7 @@ export function DashboardPage() {
                                 setIsMuted(next);
                                 if (next && audioRef.current) audioRef.current.pause();
                               }}
-                              className={`pet-mute-btn inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E3E5DC] bg-[#F7F7F0] px-3 text-xs font-medium text-[#202820] hover:bg-[#E3E5DC]/55 ${
-                                isMuted ? 'muted' : ''
-                              }`}
+                              className={`btn h-9 px-3 text-xs ${isMuted ? 'btn-danger' : 'btn-secondary'}`}
                             >
                               <span>{isMuted ? 'Muted' : 'Sound On'}</span>
                             </button>
@@ -1525,20 +1486,20 @@ export function DashboardPage() {
                         </div>
                       </div>
 
-                      <div className="mt-6 border-t border-[#E3E5DC] pt-5">
+                      <div className="mt-6 border-t border-[var(--hairline)] pt-5">
                         <div className="flex items-center justify-between gap-3">
                           <div>
-                            <h3 className="text-sm font-semibold text-[#202820]">Focus Seed Treat</h3>
-                            <p className="text-xs text-[#7C857D]">
+                            <h3 className="text-sm font-semibold text-[var(--text-primary)]">Focus Seed Treat</h3>
+                            <p className="text-xs text-[var(--text-muted)]">
                               Reward your companion with a focus seed after staying present.
                             </p>
                           </div>
-                          <span className="text-xs font-semibold text-[#315D46] tabular-nums">
+                          <span className="text-xs font-semibold text-[var(--accent-text-soft)] tabular-nums">
                             Seeds fed: {treatCount}
                           </span>
                         </div>
 
-                        <div className="mt-3 flex items-center justify-between gap-4 rounded-xl bg-[#F2D6A2]/25 p-3.5">
+                        <div className="mt-3 flex items-center justify-between gap-4 rounded-xl border border-[var(--gold)]/25 bg-[var(--gold)]/8 p-3.5">
                           <div className="flex items-center gap-3">
                             <img
                               src="/img/Seed.png"
@@ -1548,22 +1509,18 @@ export function DashboardPage() {
                                 seedBouncing ? '-translate-y-1.5 scale-110' : ''
                               }`}
                             />
-                            <span className="text-xs text-[#202820]">{treatFeedback}</span>
+                            <span className="text-xs text-[var(--text-secondary)]">{treatFeedback}</span>
                           </div>
-                          <button
-                            type="button"
-                            onClick={handleGiveTreat}
-                            className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg bg-[#315D46] px-3.5 text-xs font-semibold text-white hover:bg-[#254735]"
-                          >
+                          <button type="button" onClick={handleGiveTreat} className="btn btn-primary h-9 shrink-0 px-3.5 text-xs">
                             Give Seed
                           </button>
                         </div>
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-[#E3E5DC] bg-white p-5">
-                      <h3 className="text-sm font-semibold text-[#202820]">Companion Mood Moments</h3>
-                      <p className="mt-0.5 text-xs text-[#7C857D]">
+                    <div className="glass rounded-2xl p-5">
+                      <h3 className="text-sm font-semibold text-[var(--text-primary)]">Companion Mood Moments</h3>
+                      <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                         Snapshots from your selected companion.
                       </p>
                       <div className="mt-3 grid grid-cols-4 gap-2.5">
@@ -1573,25 +1530,25 @@ export function DashboardPage() {
                             src={src}
                             alt={`${companion.nama} moment ${idx + 1}`}
                             referrerPolicy="no-referrer"
-                            className="h-16 w-full rounded-lg bg-[#F7F7F0] object-cover transition-transform duration-200 hover:scale-[1.04]"
+                            className="h-16 w-full rounded-lg border border-[var(--hairline)] bg-[var(--surface-2)] object-cover transition-transform duration-200 hover:scale-[1.04]"
                           />
                         ))}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col rounded-xl border border-[#E3E5DC] bg-white lg:col-span-6">
-                    <div className="flex items-center justify-between border-b border-[#E3E5DC] px-5 py-4">
+                  <div className="glass flex flex-col overflow-hidden rounded-2xl lg:col-span-6">
+                    <div className="flex items-center justify-between border-b border-[var(--hairline)] px-5 py-4">
                       <div className="flex items-center gap-3">
                         <img
                           src={EXPRESSION_IMAGES[petExpression] || EXPRESSION_IMAGES.cool}
                           alt="Companion chat avatar"
                           referrerPolicy="no-referrer"
-                          className="h-9 w-9 rounded-full border border-[#80A98A] bg-[#F7F7F0] object-contain p-0.5"
+                          className="h-9 w-9 rounded-full border border-[var(--accent)]/50 bg-[var(--surface-2)] object-contain p-0.5"
                         />
                         <div>
-                          <div className="text-sm font-semibold text-[#202820]">{chatSenderLabel}</div>
-                          <div className="text-xs text-[#7C857D]">Ask for encouragement or focus tips</div>
+                          <div className="text-sm font-semibold text-[var(--text-primary)]">{chatSenderLabel}</div>
+                          <div className="text-xs text-[var(--text-muted)]">Ask for encouragement or focus tips</div>
                         </div>
                       </div>
                     </div>
@@ -1602,13 +1559,13 @@ export function DashboardPage() {
                           key={msg.id}
                           className={
                             msg.isUser
-                              ? 'chat-msg-enter ml-auto max-w-[85%] rounded-lg bg-[#315D46] px-3.5 py-2.5 text-sm text-white'
-                              : 'chat-msg-enter mr-auto max-w-[85%] rounded-lg border border-[#E3E5DC] bg-[#F7F7F0] px-3.5 py-2.5 text-sm text-[#202820]'
+                              ? 'chat-msg-enter ml-auto max-w-[85%] rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-strong)] px-3.5 py-2.5 text-sm text-[var(--on-accent)]'
+                              : 'chat-msg-enter mr-auto max-w-[85%] rounded-2xl border border-[var(--hairline)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]'
                           }
                         >
                           <div
                             className={`mb-0.5 text-[11px] ${
-                              msg.isUser ? 'font-medium text-white/80' : 'font-semibold text-[#7C857D]'
+                              msg.isUser ? 'font-medium text-[var(--on-accent)]/70' : 'font-semibold text-[var(--text-muted)]'
                             }`}
                           >
                             {msg.sender}
@@ -1619,25 +1576,25 @@ export function DashboardPage() {
                       <div ref={chatLogEndRef} />
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 border-t border-[#E3E5DC] px-5 pt-3">
+                    <div className="flex flex-wrap gap-1.5 border-t border-[var(--hairline)] px-5 pt-3">
                       <button
                         type="button"
                         onClick={() => void sendCompanionChat('Feeling tired and sleepy')}
-                        className="cursor-pointer rounded-md border border-[#E3E5DC] bg-[#F7F7F0] px-2.5 py-1 text-xs font-medium text-[#202820] hover:border-[#80A98A] hover:bg-[#DDEBDD]/50 hover:text-[#315D46]"
+                        className="cursor-pointer rounded-lg border border-[var(--hairline)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--text-primary)]"
                       >
                         Feeling tired
                       </button>
                       <button
                         type="button"
                         onClick={() => void sendCompanionChat('Tempted to scroll TikTok right now')}
-                        className="cursor-pointer rounded-md border border-[#E3E5DC] bg-[#F7F7F0] px-2.5 py-1 text-xs font-medium text-[#202820] hover:border-[#80A98A] hover:bg-[#DDEBDD]/50 hover:text-[#315D46]"
+                        className="cursor-pointer rounded-lg border border-[var(--hairline)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--text-primary)]"
                       >
                         Tempted to scroll
                       </button>
                       <button
                         type="button"
                         onClick={() => void sendCompanionChat('Finished my focus block')}
-                        className="cursor-pointer rounded-md border border-[#E3E5DC] bg-[#F7F7F0] px-2.5 py-1 text-xs font-medium text-[#202820] hover:border-[#80A98A] hover:bg-[#DDEBDD]/50 hover:text-[#315D46]"
+                        className="cursor-pointer rounded-lg border border-[var(--hairline)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--text-primary)]"
                       >
                         Finished a block
                       </button>
@@ -1648,14 +1605,11 @@ export function DashboardPage() {
                         type="text"
                         value={chatInput}
                         onChange={(e) => setChatInput(e.target.value)}
-                        className="h-10 min-w-0 flex-1 rounded-lg border border-[#E3E5DC] bg-white px-3.5 text-sm text-[#202820] placeholder:text-[#7C857D]/65 focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                        className="input-glass h-10 flex-1"
                         placeholder="Write a message to your companion..."
                         autoComplete="off"
                       />
-                      <button
-                        type="submit"
-                        className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#315D46] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#254735]"
-                      >
+                      <button type="submit" className="btn btn-primary h-10 shrink-0 px-4">
                         Send
                       </button>
                     </form>
@@ -1667,53 +1621,53 @@ export function DashboardPage() {
             {activeView === 'history' && (
               <section key="view-history" className="view-panel-enter space-y-6">
                 <div>
-                  <h1 className="text-2xl font-semibold tracking-tight text-[#202820]">
+                  <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
                     Progress &amp; History
                   </h1>
-                  <p className="mt-1 text-sm text-[#7C857D]">
+                  <p className="mt-1 text-sm text-[var(--text-muted)]">
                     Actual recorded focus time, daily activity, and completed session log.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 divide-y divide-[#E3E5DC] rounded-xl border border-[#E3E5DC] bg-white lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs text-[#7C857D]">Total Focus Time</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs text-[var(--text-muted)]">Total Focus Time</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {stats.minutes} min
                     </div>
                   </div>
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs text-[#7C857D]">Completed Sessions</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs text-[var(--text-muted)]">Completed Sessions</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {stats.sessions}
                     </div>
                   </div>
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs text-[#7C857D]">Urges Resisted</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs text-[var(--text-muted)]">Urges Resisted</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {stats.urges}
                     </div>
                   </div>
-                  <div className="p-4 sm:p-5">
-                    <div className="text-xs text-[#7C857D]">Completion Rate</div>
-                    <div className="mt-1.5 text-2xl font-semibold text-[#202820] tabular-nums">
+                  <div className="glass rounded-2xl p-4 sm:p-5">
+                    <div className="text-xs text-[var(--text-muted)]">Completion Rate</div>
+                    <div className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
                       {completionRateText}
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#E3E5DC] bg-white p-6">
-                  <div className="flex items-center justify-between gap-4 border-b border-[#E3E5DC] pb-4">
+                <div className="glass rounded-2xl p-6">
+                  <div className="flex items-center justify-between gap-4 border-b border-[var(--hairline)] pb-4">
                     <div>
-                      <h2 className="text-base font-semibold text-[#202820]">Weekly Focus Activity</h2>
-                      <p className="text-xs text-[#7C857D]">Minutes focused across the last 7 days</p>
+                      <h2 className="text-base font-semibold text-[var(--text-primary)]">Weekly Focus Activity</h2>
+                      <p className="text-xs text-[var(--text-muted)]">Minutes focused across the last 7 days</p>
                     </div>
                   </div>
 
                   <div className="mt-5">
                     {!historyLog.length ? (
-                      <div className="rounded-xl bg-[#F7F7F0]/75 px-4 py-10 text-center">
-                        <p className="text-sm text-[#7C857D]">
+                      <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-1)] px-4 py-10 text-center">
+                        <p className="text-sm text-[var(--text-muted)]">
                           No focus activity recorded yet. Complete a session to populate your weekly chart.
                         </p>
                         <button
@@ -1723,7 +1677,7 @@ export function DashboardPage() {
                             switchView('focus');
                             startFocusSession();
                           }}
-                          className="mt-3 inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-[#315D46] px-4 text-xs font-semibold text-white hover:bg-[#254735]"
+                          className="btn btn-primary mt-3 h-9 px-4 text-xs"
                         >
                           Start Focus Session
                         </button>
@@ -1737,16 +1691,16 @@ export function DashboardPage() {
                               key={day.key}
                               className="flex h-full flex-col items-center justify-end gap-1.5"
                             >
-                              <span className="text-[11px] font-medium text-[#7C857D] tabular-nums">
+                              <span className="text-[11px] font-medium text-[var(--text-muted)] tabular-nums">
                                 {day.mins > 0 ? `${day.mins}m` : ''}
                               </span>
-                              <div className="flex w-full max-w-[36px] flex-1 items-end overflow-hidden rounded-t-md bg-[#F7F7F0]">
+                              <div className="flex w-full max-w-[36px] flex-1 items-end overflow-hidden rounded-t-md bg-[var(--surface-3)]">
                                 <div
-                                  className="w-full rounded-t-md bg-[#315D46] transition-all"
+                                  className="w-full rounded-t-md bg-gradient-to-t from-[var(--accent-strong)] to-[var(--accent)] transition-all"
                                   style={{ height: `${hPct}%` }}
                                 />
                               </div>
-                              <span className="text-xs font-medium text-[#7C857D]">{day.label}</span>
+                              <span className="text-xs font-medium text-[var(--text-muted)]">{day.label}</span>
                             </div>
                           );
                         })}
@@ -1755,11 +1709,11 @@ export function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-xl border border-[#E3E5DC] bg-white">
-                  <div className="flex flex-col justify-between gap-3 border-b border-[#E3E5DC] px-6 py-4 sm:flex-row sm:items-center">
-                    <h2 className="text-base font-semibold text-[#202820]">Session History</h2>
+                <div className="glass overflow-hidden rounded-2xl">
+                  <div className="flex flex-col justify-between gap-3 border-b border-[var(--hairline)] px-6 py-4 sm:flex-row sm:items-center">
+                    <h2 className="text-base font-semibold text-[var(--text-primary)]">Session History</h2>
                     <div
-                      className="inline-flex items-center gap-1 self-start rounded-lg bg-[#F7F7F0] p-1 sm:self-auto"
+                      className="inline-flex items-center gap-1 self-start rounded-xl border border-[var(--hairline)] bg-[var(--surface-2)] p-1 sm:self-auto"
                       role="group"
                       aria-label="Filter sessions"
                     >
@@ -1770,10 +1724,10 @@ export function DashboardPage() {
                             key={filterVal}
                             type="button"
                             onClick={() => setHistoryFilter(filterVal)}
-                            className={`cursor-pointer whitespace-nowrap rounded-md px-3 py-1 text-xs transition-colors ${
+                            className={`cursor-pointer whitespace-nowrap rounded-lg px-3 py-1 text-xs transition-all ${
                               active
-                                ? 'bg-white font-semibold text-[#202820] shadow-2xs'
-                                : 'font-medium text-[#7C857D] hover:text-[#202820]'
+                                ? 'bg-[var(--accent)]/15 font-semibold text-[var(--accent-text-bright)]'
+                                : 'font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                             }`}
                           >
                             {filterVal === 'all' ? 'All' : filterVal}
@@ -1784,7 +1738,7 @@ export function DashboardPage() {
                   </div>
 
                   {!filteredHistory.length ? (
-                    <div className="px-6 py-10 text-center text-sm text-[#7C857D]">
+                    <div className="px-6 py-10 text-center text-sm text-[var(--text-muted)]">
                       {historyLog.length === 0
                         ? 'No sessions recorded yet.'
                         : `No ${historyFilter.toLowerCase()} sessions recorded.`}
@@ -1792,7 +1746,7 @@ export function DashboardPage() {
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
-                        <thead className="border-b border-[#E3E5DC] bg-[#F7F7F0] text-xs font-semibold text-[#7C857D]">
+                        <thead className="border-b border-[var(--hairline)] bg-[var(--surface-1)] text-xs font-semibold text-[var(--text-muted)]">
                           <tr>
                             <th className="px-6 py-3">Date</th>
                             <th className="px-6 py-3">Target</th>
@@ -1801,7 +1755,7 @@ export function DashboardPage() {
                             <th className="px-6 py-3 text-right">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E3E5DC]">
+                        <tbody className="divide-y divide-[var(--hairline)]">
                           {filteredHistory.map((item) => {
                             const dt = new Date(item.timestamp);
                             const dateStr = Number.isNaN(dt.getTime())
@@ -1814,19 +1768,19 @@ export function DashboardPage() {
                                 });
                             const isOk = item.status === 'Completed';
                             return (
-                              <tr key={item.id} className="transition-colors hover:bg-[#F7F7F0]/70">
-                                <td className="whitespace-nowrap px-6 py-3 text-[#7C857D]">{dateStr}</td>
-                                <td className="px-6 py-3 font-medium text-[#202820]">{item.targetApp}</td>
-                                <td className="px-6 py-3 text-right text-[#202820] tabular-nums">
+                              <tr key={item.id} className="transition-colors hover:bg-[var(--surface-1)]">
+                                <td className="whitespace-nowrap px-6 py-3 text-[var(--text-muted)]">{dateStr}</td>
+                                <td className="px-6 py-3 font-medium text-[var(--text-primary)]">{item.targetApp}</td>
+                                <td className="px-6 py-3 text-right text-[var(--text-primary)] tabular-nums">
                                   {item.durationMin} min
                                 </td>
-                                <td className="px-6 py-3 text-right text-[#7C857D] tabular-nums">
+                                <td className="px-6 py-3 text-right text-[var(--text-muted)] tabular-nums">
                                   {item.urges || 0}
                                 </td>
                                 <td className="px-6 py-3 text-right">
                                   <span
                                     className={`inline-flex items-center justify-end gap-1 text-xs font-semibold ${
-                                      isOk ? 'text-[#315D46]' : 'text-[#C95B48]'
+                                      isOk ? 'text-[var(--accent-text-bright)]' : 'text-[var(--danger-text)]'
                                     }`}
                                   >
                                     {isOk ? (
@@ -1851,30 +1805,27 @@ export function DashboardPage() {
             {activeView === 'settings' && (
               <section key="view-settings" className="view-panel-enter space-y-6">
                 <div>
-                  <h1 className="text-2xl font-semibold tracking-tight text-[#202820]">Settings</h1>
-                  <p className="mt-1 text-sm text-[#7C857D]">
+                  <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">Settings</h1>
+                  <p className="mt-1 text-sm text-[var(--text-muted)]">
                     Manage your account details, companion preferences, and focus defaults.
                   </p>
                 </div>
 
                 <form
                   onSubmit={handleSaveSettings}
-                  className="divide-y divide-[#E3E5DC] rounded-xl border border-[#E3E5DC] bg-white"
+                  className="glass divide-y divide-[var(--hairline)] overflow-hidden rounded-2xl"
                   noValidate
                 >
                   <div className="space-y-4 p-6">
                     <div>
-                      <h2 className="text-base font-semibold text-[#202820]">Account</h2>
-                      <p className="text-xs text-[#7C857D]">
+                      <h2 className="text-base font-semibold text-[var(--text-primary)]">Account</h2>
+                      <p className="text-xs text-[var(--text-muted)]">
                         How your companion addresses you across sessions.
                       </p>
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
-                        <label
-                          htmlFor="settingsUsername"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsUsername" className="label-glass">
                           Display Name
                         </label>
                         <input
@@ -1882,14 +1833,11 @@ export function DashboardPage() {
                           id="settingsUsername"
                           value={draftUsername}
                           onChange={(e) => setDraftUsername(e.target.value)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="input-glass"
                         />
                       </div>
                       <div>
-                        <label
-                          htmlFor="settingsEmail"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsEmail" className="label-glass">
                           Email
                         </label>
                         <input
@@ -1897,7 +1845,7 @@ export function DashboardPage() {
                           id="settingsEmail"
                           value={profile.email || 'Local profile'}
                           readOnly
-                          className="h-10 w-full cursor-not-allowed rounded-lg border border-[#E3E5DC] bg-[#F7F7F0] px-3 text-sm text-[#7C857D]"
+                          className="input-glass cursor-not-allowed text-[var(--text-muted)]"
                         />
                       </div>
                     </div>
@@ -1905,24 +1853,21 @@ export function DashboardPage() {
 
                   <div className="space-y-4 p-6">
                     <div>
-                      <h2 className="text-base font-semibold text-[#202820]">Pet Preferences</h2>
-                      <p className="text-xs text-[#7C857D]">
+                      <h2 className="text-base font-semibold text-[var(--text-primary)]">Pet Preferences</h2>
+                      <p className="text-xs text-[var(--text-muted)]">
                         Customize your companion type, name, and on-screen patrol behavior.
                       </p>
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
-                        <label
-                          htmlFor="settingsPetType"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsPetType" className="label-glass">
                           Companion
                         </label>
                         <select
                           id="settingsPetType"
                           value={draftPet}
                           onChange={(e) => setDraftPet(e.target.value as PetCode)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="select-glass"
                         >
                           <option value="monyet">Monkey</option>
                           <option value="kucing">Cat</option>
@@ -1931,10 +1876,7 @@ export function DashboardPage() {
                         </select>
                       </div>
                       <div>
-                        <label
-                          htmlFor="settingsPetName"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsPetName" className="label-glass">
                           Companion Name
                         </label>
                         <input
@@ -1943,26 +1885,26 @@ export function DashboardPage() {
                           maxLength={20}
                           value={draftPetName}
                           onChange={(e) => setDraftPetName(e.target.value)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="input-glass"
                         />
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-6 pt-1">
-                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#202820]">
+                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[var(--text-secondary)]">
                         <input
                           type="checkbox"
                           checked={draftSoundEnabled}
                           onChange={(e) => setDraftSoundEnabled(e.target.checked)}
-                          className="h-4 w-4 rounded border-[#80A98A] text-[#315D46] accent-[#315D46] focus:ring-[#315D46]"
+                          className="h-4 w-4 rounded border-[var(--border-strong)] bg-[var(--surface-4)] text-[var(--accent-text)] accent-[var(--accent)] focus:ring-[var(--accent)]"
                         />
                         <span>Enable companion sound reactions</span>
                       </label>
-                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#202820]">
+                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[var(--text-secondary)]">
                         <input
                           type="checkbox"
                           checked={draftRoamingEnabled}
                           onChange={(e) => setDraftRoamingEnabled(e.target.checked)}
-                          className="h-4 w-4 rounded border-[#80A98A] text-[#315D46] accent-[#315D46] focus:ring-[#315D46]"
+                          className="h-4 w-4 rounded border-[var(--border-strong)] bg-[var(--surface-4)] text-[var(--accent-text)] accent-[var(--accent)] focus:ring-[var(--accent)]"
                         />
                         <span>Show roaming pet on screen</span>
                       </label>
@@ -1971,24 +1913,21 @@ export function DashboardPage() {
 
                   <div className="space-y-4 p-6">
                     <div>
-                      <h2 className="text-base font-semibold text-[#202820]">Focus Preferences</h2>
-                      <p className="text-xs text-[#7C857D]">
+                      <h2 className="text-base font-semibold text-[var(--text-primary)]">Focus Preferences</h2>
+                      <p className="text-xs text-[var(--text-muted)]">
                         Configure daily limits, timer duration, and reminder style.
                       </p>
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                       <div>
-                        <label
-                          htmlFor="settingsDailyLimit"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsDailyLimit" className="label-glass">
                           Daily Limit
                         </label>
                         <select
                           id="settingsDailyLimit"
                           value={draftDailyLimit}
                           onChange={(e) => setDraftDailyLimit(e.target.value)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="select-glass"
                         >
                           <option value="30 Menit">30 minutes</option>
                           <option value="1 Jam">1 hour</option>
@@ -2000,17 +1939,14 @@ export function DashboardPage() {
                         </select>
                       </div>
                       <div>
-                        <label
-                          htmlFor="settingsSessionDuration"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsSessionDuration" className="label-glass">
                           Session Duration
                         </label>
                         <select
                           id="settingsSessionDuration"
                           value={draftSessionDuration}
                           onChange={(e) => setDraftSessionDuration(e.target.value)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="select-glass"
                         >
                           <option value="25">25 minutes</option>
                           <option value="30">30 minutes</option>
@@ -2022,17 +1958,14 @@ export function DashboardPage() {
                         </select>
                       </div>
                       <div>
-                        <label
-                          htmlFor="settingsBreakDuration"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsBreakDuration" className="label-glass">
                           Break Duration
                         </label>
                         <select
                           id="settingsBreakDuration"
                           value={draftBreakDuration}
                           onChange={(e) => setDraftBreakDuration(e.target.value)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="select-glass"
                         >
                           <option value="5">5 minutes</option>
                           <option value="10">10 minutes</option>
@@ -2040,17 +1973,14 @@ export function DashboardPage() {
                         </select>
                       </div>
                       <div>
-                        <label
-                          htmlFor="settingsDailyTarget"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsDailyTarget" className="label-glass">
                           Daily Target
                         </label>
                         <select
                           id="settingsDailyTarget"
                           value={draftDailyTarget}
                           onChange={(e) => setDraftDailyTarget(e.target.value)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="select-glass"
                         >
                           <option value="2">2 sessions</option>
                           <option value="4">4 sessions</option>
@@ -2062,17 +1992,14 @@ export function DashboardPage() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
-                        <label
-                          htmlFor="settingsFocusApp"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsFocusApp" className="label-glass">
                           Primary Distraction
                         </label>
                         <select
                           id="settingsFocusApp"
                           value={draftFocusApp}
                           onChange={(e) => setDraftFocusApp(e.target.value)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="select-glass"
                         >
                           {DISTRACTION_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -2082,17 +2009,14 @@ export function DashboardPage() {
                         </select>
                       </div>
                       <div>
-                        <label
-                          htmlFor="settingsStrictness"
-                          className="mb-1.5 block text-sm font-medium text-[#202820]"
-                        >
+                        <label htmlFor="settingsStrictness" className="label-glass">
                           Reminder Tone
                         </label>
                         <select
                           id="settingsStrictness"
                           value={draftStrictness}
                           onChange={(e) => setDraftStrictness(e.target.value as StrictnessMode)}
-                          className="h-10 w-full rounded-lg border border-[#E3E5DC] bg-white px-3 text-sm text-[#202820] focus:border-[#315D46] focus:outline-none focus:ring-2 focus:ring-[#315D46]/15"
+                          className="select-glass"
                         >
                           {STRICTNESS_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -2105,10 +2029,10 @@ export function DashboardPage() {
                   </div>
 
                   <div className="space-y-3 p-6">
-                    <h2 className="text-base font-semibold text-[#202820]">Application Information</h2>
-                    <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#7C857D]">
+                    <h2 className="text-base font-semibold text-[var(--text-primary)]">Application Information</h2>
+                    <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
                       <div>
-                        <span>Anti-Doomscrolling Pet</span>
+                        <span>PawFocus Desktop</span>
                         <span aria-hidden="true"> &middot; </span>
                         <span>
                           {AppData.isConfigured ? 'Supabase & Local Storage' : 'Browser Local Storage'}
@@ -2119,7 +2043,7 @@ export function DashboardPage() {
                           <button
                             type="button"
                             onClick={() => setShowClearConfirm(true)}
-                            className="cursor-pointer text-xs font-medium text-[#7E3124] underline-offset-4 hover:underline"
+                            className="cursor-pointer text-xs font-medium text-[var(--danger-text)] underline-offset-4 hover:underline"
                           >
                             Clear Recorded History
                           </button>
@@ -2128,14 +2052,14 @@ export function DashboardPage() {
                             <button
                               type="button"
                               onClick={handleClearStats}
-                              className="cursor-pointer rounded-md bg-[#C95B48] px-2.5 py-1 text-xs font-semibold text-white"
+                              className="btn btn-danger h-7 px-2.5 text-xs"
                             >
                               Confirm Clear
                             </button>
                             <button
                               type="button"
                               onClick={() => setShowClearConfirm(false)}
-                              className="cursor-pointer text-xs text-[#7C857D]"
+                              className="cursor-pointer text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                             >
                               Cancel
                             </button>
@@ -2145,8 +2069,8 @@ export function DashboardPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 rounded-b-xl bg-[#F7F7F0] px-6 py-4">
-                    <span className="text-xs font-semibold text-[#315D46]">{settingsFeedback}</span>
+                  <div className="flex items-center justify-between gap-3 bg-[var(--surface-1)] px-6 py-4">
+                    <span className="text-xs font-semibold text-[var(--accent-text-soft)]">{settingsFeedback}</span>
                     <div className="flex items-center gap-2.5">
                       <button
                         type="button"
@@ -2154,14 +2078,11 @@ export function DashboardPage() {
                           hydrateSettingsFromCurrent();
                           switchView('dashboard');
                         }}
-                        className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-[#E3E5DC] bg-white px-4 text-sm font-medium text-[#202820] hover:bg-[#F7F7F0]"
+                        className="btn btn-secondary h-10 px-4"
                       >
                         Cancel
                       </button>
-                      <button
-                        type="submit"
-                        className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg bg-[#315D46] px-5 text-sm font-semibold text-white hover:bg-[#254735]"
-                      >
+                      <button type="submit" className="btn btn-primary h-10 px-5">
                         Save Changes
                       </button>
                     </div>

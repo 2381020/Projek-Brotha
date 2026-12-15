@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowRight, Clock, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, ArrowRight, Eye, EyeOff, PawPrint, Sparkles } from 'lucide-react';
 import { FloatingPetAssistant, type FloatingPetAssistantHandle } from '../components/FloatingPetAssistant';
 import { OnboardingStepper } from '../components/OnboardingStepper';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { COMPANION_DATA, SANCTUARY_BACKDROP } from '../constants/companions';
 import { AppData } from '../services/appData';
 
@@ -18,7 +19,7 @@ export function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = 'A Little Change Starts Here - Anti-Doomscrolling Pet';
+    document.title = 'A Little Change Starts Here - PawFocus Desktop';
   }, []);
 
   const usernameInputRef = useRef<HTMLInputElement>(null);
@@ -109,47 +110,48 @@ export function RegisterPage() {
 
   const passwordHintClass =
     password.length === 0
-      ? 'mt-1.5 text-xs text-[#304B37]/80'
+      ? 'mt-1.5 text-xs text-[var(--text-muted)]'
       : password.length < 6
-        ? 'mt-1.5 text-xs font-medium text-[#9A6324]'
-        : 'mt-1.5 text-xs font-semibold text-[#304B37]';
+        ? 'mt-1.5 text-xs font-medium text-[var(--warning-text)]'
+        : 'mt-1.5 text-xs font-semibold text-[var(--accent-text-soft)]';
 
   return (
-    <div className="page-register relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#17251D] text-[#F5F0E5] antialiased">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 left-1/4 h-[460px] w-[460px] rounded-full bg-[#D7AC70]/12 blur-[120px]" />
-        <div className="absolute -bottom-40 right-1/5 h-[520px] w-[520px] rounded-full bg-[#304B37]/45 blur-[130px]" />
-      </div>
+    <div className="app-shell flex min-h-screen flex-col justify-between overflow-x-hidden">
+      <div className="app-orb app-orb--mint -top-40 left-[12%] h-[420px] w-[420px]" aria-hidden="true" />
+      <div className="app-orb app-orb--gold -top-24 right-[8%] h-[360px] w-[360px]" aria-hidden="true" />
 
-      <header className="relative z-10 mx-auto flex w-full max-w-[1140px] items-center justify-between gap-8 px-5 pt-6 pb-4 sm:px-8">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 pt-6 pb-4 sm:gap-8 sm:px-8">
         <Link
           to="/"
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg text-[#F5F0E5] no-underline focus-visible:outline-2 focus-visible:outline-[#D7AC70]"
+          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-2xl text-[var(--text-primary)] no-underline focus-visible:outline-2 focus-visible:outline-[var(--accent-text)]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D7AC70]/40 bg-[#304B37] text-[#D7AC70]">
-            <Clock className="h-4 w-4" aria-hidden="true" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-strong)] text-[var(--on-accent)] shadow-[0_8px_24px_-8px_rgba(52,211,153,0.8)]">
+            <PawPrint className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-[#F5F0E5]">
-            Anti-Doomscrolling Pet
+          <span className="text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
+            PawFocus <span className="hidden font-normal text-[var(--text-muted)] sm:inline">Desktop</span>
           </span>
         </Link>
 
-        <Link
-          to="/dashboard"
-          className="shrink-0 whitespace-nowrap text-xs font-medium text-[#E9C9AD] transition-colors underline-offset-4 hover:text-[#D7AC70] hover:underline"
-        >
-          Dashboard &rarr;
-        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle />
+          <Link
+            to="/dashboard"
+            className="shrink-0 whitespace-nowrap rounded-full border border-[var(--hairline)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--text-primary)] sm:px-4"
+          >
+            Dashboard<span className="hidden sm:inline"> &rarr;</span>
+          </Link>
+        </div>
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[1140px] flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-6">
-        <div className="mx-auto mb-7 w-full max-w-[680px]">
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-6">
+        <div className="mx-auto mb-8 w-full max-w-[680px]">
           <OnboardingStepper activeStep={1} />
         </div>
 
-        <div className="step-scene-enter grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12 lg:gap-10">
+        <div className="step-scene-enter grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
           <section
-            className="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[#78947A]/25 bg-[#1F3227] shadow-[0_24px_64px_rgba(0,0,0,0.45)] sm:min-h-[420px] lg:col-span-7 lg:min-h-[540px]"
+            className="glass relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[28px] p-0 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] sm:min-h-[420px] lg:col-span-7 lg:min-h-[560px]"
             aria-label="Sanctuary Preview"
           >
             <img
@@ -163,14 +165,17 @@ export function RegisterPage() {
               }}
               className="absolute inset-0 h-full w-full object-cover"
             />
-
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#17251D] via-[#17251D]/45 to-[#17251D]/15"
+              className="absolute inset-0 bg-gradient-to-t from-[#050a07] via-[#050a07]/55 to-[#050a07]/10"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 ring-1 ring-inset ring-[var(--hairline)]"
               aria-hidden="true"
             />
 
             <div className="relative z-10 flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:gap-5 sm:p-8">
-              <div className="character-idle-float h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#D7AC70]/55 bg-[#17251D] shadow-[0_0_28px_rgba(215,172,112,0.28)] sm:h-24 sm:w-24">
+              <div className="character-idle-float h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--scrim)] p-1 shadow-[0_0_30px_-4px_rgba(52,211,153,0.5)] backdrop-blur-md sm:h-24 sm:w-24">
                 <img
                   src={COMPANION_DATA.monyet.portrait3d}
                   alt="Friendly 3D monkey companion welcoming you"
@@ -180,16 +185,19 @@ export function RegisterPage() {
                     target.onerror = null;
                     target.src = '/img/monyet-senang.png';
                   }}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full rounded-xl object-cover"
                 />
               </div>
 
-              <div className="min-w-0 max-w-md space-y-1.5">
-                <p className="text-xs font-semibold tracking-wide text-[#D7AC70]">Your Focus Sanctuary</p>
-                <p className="font-editorial text-balance text-xl leading-snug font-medium text-[#F5F0E5] sm:text-2xl">
+              <div className="min-w-0 max-w-md space-y-2">
+                <span className="chip-media">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  Your Focus Sanctuary
+                </span>
+                <p className="font-editorial text-balance text-xl leading-snug font-medium text-[#f4efe6] sm:text-[26px]">
                   Quiet the endless scroll with a companion beside you.
                 </p>
-                <p className="text-sm leading-relaxed text-[#E9C9AD]/90">
+                <p className="text-sm leading-relaxed text-[#d7e2da]">
                   Meet your virtual friend, set gentle screen limits, and turn daily focus into a calm ritual.
                 </p>
               </div>
@@ -197,19 +205,19 @@ export function RegisterPage() {
           </section>
 
           <section className="flex items-center lg:col-span-5">
-            <div className="w-full rounded-2xl border border-[#D7AC70]/30 bg-[#F5F0E5] p-6 text-[#17251D] shadow-[0_24px_64px_rgba(0,0,0,0.48)] sm:p-9">
+            <div className="glass-strong w-full rounded-[28px] p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)] sm:p-9">
               <div className="mb-6 space-y-2">
-                <h1 className="font-editorial text-balance text-3xl leading-[1.14] font-semibold tracking-tight text-[#17251D] sm:text-[34px]">
+                <h1 className="font-editorial text-balance text-3xl leading-[1.12] font-semibold tracking-tight text-[var(--text-primary)] sm:text-[34px]">
                   A Little Change Starts Here
                 </h1>
-                <p className="text-sm leading-relaxed text-[#304B37]">
+                <p className="text-sm leading-relaxed text-[var(--text-muted)]">
                   Create your account to enter your sanctuary and meet your companion.
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                 <div>
-                  <label htmlFor="username" className="mb-1.5 block text-sm font-semibold text-[#17251D]">
+                  <label htmlFor="username" className="label-glass">
                     Display Name
                   </label>
                   <input
@@ -231,12 +239,12 @@ export function RegisterPage() {
                     }}
                     placeholder="How your companion greets you"
                     required
-                    className="h-11 w-full rounded-xl border border-[#78947A]/35 bg-white/90 px-3.5 text-sm text-[#17251D] placeholder:text-[#78947A] transition-all hover:border-[#304B37]/60 focus:border-[#304B37] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                    className="input-glass"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-[#17251D]">
+                  <label htmlFor="email" className="label-glass">
                     Email Address
                   </label>
                   <input
@@ -258,12 +266,12 @@ export function RegisterPage() {
                     }}
                     placeholder="you@example.com"
                     required
-                    className="h-11 w-full rounded-xl border border-[#78947A]/35 bg-white/90 px-3.5 text-sm text-[#17251D] placeholder:text-[#78947A] transition-all hover:border-[#304B37]/60 focus:border-[#304B37] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                    className="input-glass"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-[#17251D]">
+                  <label htmlFor="password" className="label-glass">
                     Password
                   </label>
                   <div className="relative">
@@ -276,12 +284,12 @@ export function RegisterPage() {
                       onChange={(e) => handlePasswordChange(e.target.value)}
                       placeholder="Minimum 6 characters"
                       required
-                      className="h-11 w-full rounded-xl border border-[#78947A]/35 bg-white/90 py-2 pr-11 pl-3.5 text-sm text-[#17251D] placeholder:text-[#78947A] transition-all hover:border-[#304B37]/60 focus:border-[#304B37] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/45"
+                      className="input-glass pr-11"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[#304B37]/75 transition-colors hover:bg-[#E9C9AD]/35 hover:text-[#17251D]"
+                      className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-4)] hover:text-[var(--text-primary)]"
                       aria-label="Toggle password visibility"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -292,7 +300,7 @@ export function RegisterPage() {
 
                 {errorMsg && (
                   <div
-                    className="panel-expand-enter flex items-center gap-2 rounded-xl border border-[#C95B48]/40 bg-[#FDF2EF] px-3.5 py-2.5 text-xs font-medium text-[#7E3124]"
+                    className="panel-expand-enter flex items-center gap-2 rounded-xl border border-[var(--danger)]/40 bg-[var(--danger)]/10 px-3.5 py-2.5 text-xs font-medium text-[var(--danger-text)]"
                     role="alert"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -304,17 +312,17 @@ export function RegisterPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#304B37] px-5 text-sm font-semibold text-[#F5F0E5] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#17251D] active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn btn-primary h-11 w-full px-5"
                   >
                     <span>{submitting ? 'Saving account...' : 'Continue'}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
 
-                  <div className="text-center text-xs text-[#304B37]/80">
+                  <div className="text-center text-xs text-[var(--text-muted)]">
                     Already set up?{' '}
                     <Link
                       to="/setup"
-                      className="font-semibold text-[#304B37] underline-offset-4 hover:text-[#17251D] hover:underline"
+                      className="font-semibold text-[var(--accent-text-soft)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline"
                     >
                       Skip to Setup
                     </Link>
@@ -326,8 +334,8 @@ export function RegisterPage() {
         </div>
       </main>
 
-      <footer className="relative z-10 mx-auto w-full max-w-[1140px] px-5 py-5 text-center text-xs text-[#78947A] sm:px-8">
-        Step 1 of 4 &middot; Begin your focus journey
+      <footer className="relative z-10 mx-auto w-full max-w-6xl px-5 py-5 text-center text-xs text-[var(--text-faint)] sm:px-8">
+        PawFocus Desktop &middot; Calm focus for a clearer mind
       </footer>
 
       <FloatingPetAssistant

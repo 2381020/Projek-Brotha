@@ -1,4 +1,4 @@
-"""Server lokal Anti-Doomscrolling Pet (opsional, untuk pengembangan).
+"""Server lokal PawFocus Desktop (opsional, untuk pengembangan).
 
 Untuk pemakaian sehari-hari yang cukup ringan, gunakan ``pet_launcher.py``.
 Server ini berguna jika Anda ingin membuka web lewat Flask di localhost dan
@@ -274,7 +274,7 @@ def serve_file(filename):
 
 if __name__ == "__main__":
     print("====================================================")
-    print(" Server Anti-Doomscrolling Pet (lokal) Aktif!")
+    print(" Server PawFocus Desktop (lokal) Aktif!")
     print(" Buka di browser: http://127.0.0.1:5000/Halaman1.html")
     print("====================================================")
     app.run(host="127.0.0.1", port=5000, debug=False)

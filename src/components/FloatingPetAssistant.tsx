@@ -396,17 +396,17 @@ export const FloatingPetAssistant = forwardRef<FloatingPetAssistantHandle, Float
       >
         <div
           key={`${popKey}-${minimized ? 'min' : 'open'}`}
-          className={`pet-bubble relative w-[280px] max-w-[calc(100vw-32px)] rounded-xl border border-[#D7AC70]/35 bg-[#F5F0E5] p-3.5 text-xs leading-relaxed text-[#17251D] shadow-xl transition-colors mode-${mode} ${
+          className={`pet-bubble relative w-[280px] max-w-[calc(100vw-32px)] rounded-2xl border border-[var(--hairline)] bg-[var(--surface-solid)]/90 p-3.5 text-xs leading-relaxed text-[var(--text-primary)] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-colors mode-${mode} ${
             minimized ? 'minimized' : 'floating-bubble-enter pop'
           }`}
         >
           <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="block text-[11px] font-semibold text-[#304B37]">{sender}</span>
+            <span className="block text-[11px] font-semibold text-[var(--accent-text)]">{sender}</span>
             <div className="inline-flex items-center gap-1">
               <button
                 type="button"
                 onClick={handleToggleMute}
-                className={`pet-mute-btn inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md border border-[#78947A]/30 bg-white/80 text-[#304B37] transition-colors hover:bg-[#E9C9AD]/40 ${
+                className={`pet-mute-btn inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md border border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-4)] hover:text-[var(--text-primary)] ${
                   muted ? 'muted' : ''
                 }`}
                 title="Toggle Sound"
@@ -420,7 +420,7 @@ export const FloatingPetAssistant = forwardRef<FloatingPetAssistantHandle, Float
                   e.stopPropagation();
                   setMinimized(true);
                 }}
-                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md border border-[#78947A]/30 bg-white/80 text-[#304B37] transition-colors hover:bg-white"
+                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md border border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-4)] hover:text-[var(--text-primary)]"
                 title="Minimize"
                 aria-label="Minimize chat"
               >
@@ -429,23 +429,23 @@ export const FloatingPetAssistant = forwardRef<FloatingPetAssistantHandle, Float
             </div>
           </div>
 
-          <p className="text-[#17251D]">{message}</p>
+          <p className="text-[var(--text-primary)]">{message}</p>
 
           <form
             onSubmit={handleChatSubmit}
-            className="pet-chat-form mt-2.5 flex cursor-default items-center gap-1.5 border-t border-[#78947A]/20 pt-2.5"
+            className="pet-chat-form mt-2.5 flex cursor-default items-center gap-1.5 border-t border-[var(--hairline)] pt-2.5"
           >
             <input
               type="text"
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-[#78947A]/30 bg-white px-2.5 py-1.5 text-xs text-[#17251D] placeholder:text-[#78947A] focus:border-[#304B37] focus:outline-none focus:ring-2 focus:ring-[#D7AC70]/40"
+              className="min-w-0 flex-1 rounded-lg border border-[var(--hairline)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/25"
               placeholder="Ask companion..."
               autoComplete="off"
             />
             <button
               type="submit"
-              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#304B37] text-[#F5F0E5] transition-colors hover:bg-[#17251D]"
+              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--accent-strong)] text-[var(--on-accent)] transition-transform hover:-translate-y-0.5"
               title="Send message"
               aria-label="Send message"
             >
@@ -457,7 +457,7 @@ export const FloatingPetAssistant = forwardRef<FloatingPetAssistantHandle, Float
         <button
           type="button"
           onClick={handleAvatarClick}
-          className={`pet-avatar relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-[#D7AC70]/70 bg-[#1F3227] p-1 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 sm:h-14 sm:w-14 ${animClass}`}
+          className={`pet-avatar relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--accent)]/60 bg-[var(--surface-2)] p-1 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 sm:h-14 sm:w-14 ${animClass}`}
           title="Click to open helper or drag"
         >
           {minimized && <span className="sr-only">Chat</span>}

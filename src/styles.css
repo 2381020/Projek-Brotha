@@ -1,33 +1,176 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   PawFocus Desktop — Modern Glassmorphism Dark Design System
+   ============================================================================ */
 @theme {
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-editorial: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --color-brand-primary: #315D46;
-  --color-brand-dark: #254735;
-  --color-brand-secondary: #80A98A;
-  --color-brand-soft: #DDEBDD;
-  --color-accent-butter: #F2D6A2;
-  --color-accent-peach: #E9B8A8;
-  --color-canvas: #F7F7F0;
-  --color-surface: #FFFFFF;
-  --color-ink: #202820;
-  --color-muted: #7C857D;
-  --color-hairline: #E3E5DC;
-  --color-status-success: #315D46;
-  --color-status-warning: #C28538;
-  --color-status-danger: #C95B48;
+  /* Core palette */
+  --color-ink: #EAF1EA;
+  --color-ink-soft: #C4D2C7;
+  --color-muted: #8A988D;
+  --color-hairline: rgba(255, 255, 255, 0.08);
 
-  /* Cinematic Cozy Onboarding Tokens */
-  --color-deep-forest: #17251D;
-  --color-forest-card: #1F3227;
-  --color-forest-green: #304B37;
-  --color-sage: #78947A;
-  --color-warm-cream: #F5F0E5;
-  --color-golden-light: #D7AC70;
-  --color-soft-peach: #E9C9AD;
+  --color-brand-primary: #34D399;
+  --color-brand-primary-strong: #10B981;
+  --color-brand-secondary: #7FD1A3;
+  --color-accent-gold: #E9C08A;
+  --color-accent-gold-soft: #F3D7AE;
+
+  --color-danger: #F87171;
+  --color-warning: #FBBF24;
+  --color-success: #6EE7B7;
+
+  /* Glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.09);
+  --glass-bg-soft: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-strong: rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================================================
+   Theme Tokens — Dark (default) & Light
+   Runtime CSS variables consumed by both the semantic classes below and the
+   arbitrary-value utilities in components (e.g. text-[var(--text-primary)]).
+   ============================================================================ */
+:root {
+  color-scheme: dark;
+
+  --bg: #070c09;
+  --bg-deep: #050a07;
+  --surface-solid: #0c1512;
+  --surface-solid-2: #0f2a1e;
+
+  --text-primary: #eaf1ea;
+  --text-secondary: #c4d2c7;
+  --text-muted: #8a988d;
+  --text-faint: #5f6c63;
+
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --accent-soft: #7fd1a3;
+  --accent-text: #34d399;
+  --accent-text-soft: #7fd1a3;
+  --accent-text-bright: #7fe7be;
+  --on-accent: #05130c;
+
+  --gold: #e9c08a;
+  --gold-soft: #f3d7ae;
+  --gold-text: #f3d7ae;
+
+  --danger: #f87171;
+  --danger-text: #fca5a5;
+  --warning: #fbbf24;
+  --warning-text: #fbbf24;
+
+  --surface-1: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --surface-3: rgba(255, 255, 255, 0.08);
+  --surface-4: rgba(255, 255, 255, 0.11);
+  --hairline: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.09);
+  --glass-bg-soft: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-strong: rgba(255, 255, 255, 0.18);
+
+  --app-bg:
+    radial-gradient(1150px 620px at 12% -12%, rgba(52, 211, 153, 0.16), transparent 58%),
+    radial-gradient(980px 520px at 102% -6%, rgba(233, 192, 138, 0.12), transparent 55%),
+    radial-gradient(900px 640px at 50% 118%, rgba(52, 211, 153, 0.10), transparent 60%),
+    #070c09;
+
+  --popover-bg: rgba(12, 22, 16, 0.9);
+  --popover-border: rgba(255, 255, 255, 0.14);
+  --popover-text: #eaf1ea;
+  --popover-muted-bg: rgba(10, 18, 13, 0.78);
+  --bubble-danger-bg: rgba(40, 20, 20, 0.88);
+  --bubble-cool-bg: rgba(14, 32, 24, 0.88);
+  --bubble-gold-bg: rgba(32, 27, 16, 0.88);
+
+  /* Legacy @theme names now resolve through switchable tokens */
+  --color-ink: var(--text-primary);
+  --color-ink-soft: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-hairline: var(--hairline);
+  --color-brand-primary: var(--accent);
+  --color-brand-primary-strong: var(--accent-strong);
+  --color-brand-secondary: var(--accent-soft);
+  --color-accent-gold: var(--gold);
+  --color-accent-gold-soft: var(--gold-soft);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--accent-text-bright);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4efe6;
+  --bg-deep: #ece4d6;
+  --surface-solid: #ffffff;
+  --surface-solid-2: #fbf7ef;
+
+  --text-primary: #12241b;
+  --text-secondary: #33463b;
+  --text-muted: #4f5f53;
+  --text-faint: #61705f;
+
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --accent-soft: #0e9f6e;
+  --accent-text: #0a6b4a;
+  --accent-text-soft: #0a704e;
+  --accent-text-bright: #0a6b4a;
+  --on-accent: #05130c;
+
+  --gold: #e9c08a;
+  --gold-soft: #f3d7ae;
+  --gold-text: #8a5a12;
+
+  --danger: #f87171;
+  --danger-text: #b23a2f;
+  --warning: #fbbf24;
+  --warning-text: #8a5a00;
+
+  --surface-1: rgba(18, 36, 27, 0.035);
+  --surface-2: rgba(18, 36, 27, 0.05);
+  --surface-3: rgba(18, 36, 27, 0.075);
+  --surface-4: rgba(18, 36, 27, 0.10);
+  --hairline: rgba(18, 36, 27, 0.14);
+  --border-strong: rgba(18, 36, 27, 0.28);
+  --scrim: rgba(18, 36, 27, 0.35);
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-bg-soft: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(18, 36, 27, 0.12);
+  --glass-border-strong: rgba(18, 36, 27, 0.18);
+
+  --app-bg:
+    radial-gradient(1150px 620px at 12% -12%, rgba(14, 159, 110, 0.10), transparent 58%),
+    radial-gradient(980px 520px at 102% -6%, rgba(154, 106, 18, 0.08), transparent 55%),
+    radial-gradient(900px 640px at 50% 118%, rgba(14, 159, 110, 0.08), transparent 60%),
+    #f4efe6;
+
+  --popover-bg: rgba(255, 255, 255, 0.95);
+  --popover-border: rgba(18, 36, 27, 0.14);
+  --popover-text: #12241b;
+  --popover-muted-bg: rgba(255, 255, 255, 0.85);
+  --bubble-danger-bg: rgba(253, 236, 235, 0.94);
+  --bubble-cool-bg: rgba(232, 247, 240, 0.94);
+  --bubble-gold-bg: rgba(250, 244, 230, 0.94);
+}
+
+[data-theme="light"] .app-orb {
+  opacity: 0.32;
 }
 
 @layer base {
@@ -35,14 +178,16 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-behavior: smooth;
+    background-color: var(--bg);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #F7F7F0;
-    color: #202820;
+    background-color: var(--bg);
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   [hidden] {
@@ -50,13 +195,266 @@
   }
 
   :focus-visible {
-    outline: 2px solid #315D46;
+    outline: 2px solid var(--accent-text);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(52, 211, 153, 0.28);
+    color: var(--text-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-4);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+    background-clip: content-box;
   }
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ============================================================================
-   Focus Ring & Contextual Companion States (Idle, Focus, Break, Completed, Achievement)
+   App Shell & Ambient Background
+   ============================================================================ */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: var(--app-bg);
+}
+
+.app-orb {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  max-width: 80vw;
+  max-height: 80vw;
+}
+.app-orb--mint {
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.5), transparent 70%);
+}
+.app-orb--gold {
+  background: radial-gradient(circle, rgba(233, 192, 138, 0.42), transparent 70%);
+}
+
+/* ============================================================================
+   Glass Surfaces
+   ============================================================================ */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+}
+
+.glass-soft {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.glass-hover {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.glass-hover:hover {
+  background: var(--surface-3);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, opacity 0.2s ease;
+  border: 1px solid transparent;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: var(--on-accent);
+  box-shadow: 0 10px 30px -10px rgba(52, 211, 153, 0.65);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px -12px rgba(52, 211, 153, 0.8);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #F3D7AE 0%, #E9C08A 100%);
+  color: #221706;
+  box-shadow: 0 10px 30px -10px rgba(233, 192, 138, 0.6);
+}
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px -12px rgba(233, 192, 138, 0.8);
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-4);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: var(--danger-text);
+}
+.btn-danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.22);
+}
+
+/* ============================================================================
+   Form Controls
+   ============================================================================ */
+.input-glass,
+.select-glass {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  padding: 0 0.9rem;
+  height: 2.75rem;
+  font-size: 0.875rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.input-glass::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+.input-glass:hover,
+.select-glass:hover {
+  border-color: var(--border-strong);
+}
+.input-glass:focus,
+.select-glass:focus {
+  outline: none;
+  border-color: rgba(52, 211, 153, 0.6);
+  background: var(--surface-3);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+.select-glass option {
+  background: var(--surface-solid);
+  color: var(--text-primary);
+}
+
+.label-glass {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+   Badges / Chips
+   ============================================================================ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+.chip-mint {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--accent-text-bright);
+}
+.chip-gold {
+  border-color: rgba(233, 192, 138, 0.45);
+  background: rgba(233, 192, 138, 0.14);
+  color: var(--gold-text);
+}
+.chip-danger {
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--danger-text);
+}
+
+/* Chip used on top of dark media overlays — fixed light mint in both themes */
+.chip-media {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.16);
+  color: #7fe7be;
+}
+
+/* ============================================================================
+   Focus Ring & Contextual Companion States
    ============================================================================ */
 .focus-ring-progress {
   transition: stroke-dashoffset 0.5s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.25s ease;
@@ -150,7 +548,7 @@
 @keyframes duckWingFlap { 0% { transform: rotate(0deg); } 100% { transform: rotate(-16deg); } }
 
 /* ============================================================================
-   Floating Assistant Widget (Botanical Warm Palette)
+   Floating Assistant Widget (Glass Dark)
    ============================================================================ */
 .pet-assistant.dragging,
 .pet-assistant.dragging .pet-avatar {
@@ -167,21 +565,16 @@
 }
 
 .pet-bubble.mode-marah {
-  border-color: #E9B8A8;
-  background-color: #FDF5F2;
-  color: #7E3124;
+  border-color: rgba(248, 113, 113, 0.55);
+  background: var(--bubble-danger-bg);
 }
-
 .pet-bubble.mode-cool {
-  border-color: #80A98A;
-  background-color: #F2F7F2;
-  color: #315D46;
+  border-color: rgba(52, 211, 153, 0.5);
+  background: var(--bubble-cool-bg);
 }
-
 .pet-bubble.mode-senang {
-  border-color: #F2D6A2;
-  background-color: #FCF9F0;
-  color: #202820;
+  border-color: rgba(233, 192, 138, 0.5);
+  background: var(--bubble-gold-bg);
 }
 
 .pet-bubble.pop {
@@ -189,9 +582,9 @@
 }
 
 .pet-mute-btn.muted {
-  background-color: #F9EAE5;
-  border-color: #E9B8A8;
-  color: #7E3124;
+  background-color: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: var(--danger-text);
 }
 
 .pet-avatar {
@@ -243,7 +636,7 @@
 }
 
 /* ============================================================================
-   WebPet Roaming Overlay (Warm Botanical Palette)
+   WebPet Roaming Overlay (Glass Dark)
    ============================================================================ */
 .web-pet-root {
   position: fixed;
@@ -254,9 +647,11 @@
 }
 
 .web-pet-entity {
-  position: fixed;
+  position: absolute;
   left: 0;
   bottom: 14px;
+  width: 240px;
+  max-width: calc(100vw - 24px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -282,7 +677,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 6px 12px rgba(32, 40, 32, 0.16));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
 }
 
 .web-pet-sprite img {
@@ -290,10 +685,10 @@
   height: 100%;
   object-fit: contain;
   border-radius: 9999px;
-  background-color: #FFFFFF;
-  border: 1.5px solid #80A98A;
+  background-color: var(--surface-3);
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
   padding: 5px;
-  box-shadow: 0 6px 14px rgba(32, 40, 32, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
 .web-pet-entity.state-wander .web-pet-sprite {
@@ -310,21 +705,23 @@
   border-radius: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #315D46;
-  background-color: #FFFFFF;
-  border: 1px solid #DDEBDD;
-  box-shadow: 0 2px 6px rgba(32, 40, 32, 0.08);
+  color: var(--popover-text);
+  background-color: var(--popover-muted-bg);
+  border: 1px solid var(--popover-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .web-pet-speech {
   max-width: 240px;
   margin-bottom: 6px;
   padding: 7px 11px;
-  border-radius: 10px;
-  background-color: #FFFFFF;
-  color: #202820;
-  border: 1px solid #E3E5DC;
-  box-shadow: 0 8px 20px rgba(32, 40, 32, 0.10);
+  border-radius: 12px;
+  background-color: var(--popover-bg);
+  color: var(--popover-text);
+  border: 1px solid var(--popover-border);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
@@ -343,19 +740,20 @@
 .web-pet-photo-card {
   position: fixed;
   width: 216px;
-  background-color: #FFFFFF;
-  border: 1px solid #E3E5DC;
-  border-radius: 12px;
+  background-color: var(--popover-bg);
+  border: 1px solid var(--popover-border);
+  border-radius: 14px;
   padding: 10px;
-  box-shadow: 0 12px 28px rgba(32, 40, 32, 0.12);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
   pointer-events: auto;
   transition: opacity 0.22s ease, transform 0.22s ease;
   z-index: 44;
 }
 
 .web-pet-photo-card.is-alert {
-  border-color: #E9B8A8;
-  background-color: #FDF5F2;
+  border-color: rgba(248, 113, 113, 0.5);
+  background-color: var(--bubble-danger-bg);
 }
 
 .web-pet-photo-card.fade-out {
@@ -375,7 +773,7 @@
 .web-pet-photo-caption {
   font-size: 12px;
   line-height: 1.45;
-  color: #202820;
+  color: var(--text-primary);
 }
 
 .web-pet-photo-close {
@@ -385,9 +783,9 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  border: 1px solid #E3E5DC;
-  background-color: rgba(255, 255, 255, 0.94);
-  color: #202820;
+  border: 1px solid var(--popover-border);
+  background-color: var(--popover-muted-bg);
+  color: var(--popover-text);
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
@@ -397,8 +795,8 @@
 }
 
 .web-pet-photo-close:hover {
-  background-color: #F9EAE5;
-  color: #7E3124;
+  background-color: rgba(248, 113, 113, 0.22);
+  color: var(--danger-text);
 }
 
 @keyframes petWalkBounce {

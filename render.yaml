@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: anti-doomscroll-pet
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python pet_launcher.py"
+    envVars:
+      - key: SUPPABASE_URL
+        fromSecret: SUPABASE_URL
+      - key: SUPPABASE_ANON_KEY
+        fromSecret: SUPABASE_ANON_KEY
+      - key: PET_LAUNCHER_PORT
+        value: "5057"

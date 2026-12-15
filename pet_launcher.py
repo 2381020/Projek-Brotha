@@ -1,4 +1,4 @@
-"""Launcher lokal hewan desktop untuk Anti-Doomscrolling Pet.
+"""Launcher lokal hewan desktop untuk PawFocus Desktop.
 
 Cara pakai:
     python pet_launcher.py
